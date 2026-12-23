@@ -269,31 +269,66 @@ def main():
 
         page.on("response", on_response)
 
-        # 1. Sign in via standard login form
+        # 1. Sign in via standard login form (handles SPA pushState navigation + diagnostic logging)
         print("[1/4] Opening https://bmnreth.com/signin ...")
-        page.goto("https://bmnreth.com/signin", wait_until="networkidle", timeout=45000)
+        auth_statuses = []
+        def on_auth_resp(resp):
+            if any(k in resp.url.lower() for k in ("auth", "login", "signin", "session", "token")):
+                auth_statuses.append((resp.status, resp.url))
+        page.on("response", on_auth_resp)
+
+        page.goto("https://bmnreth.com/signin", wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(1500)
         if "/signin" in page.url:
-            page.locator('input[type="email"], input[name="email"]').first.fill(email)
-            page.locator('input[type="password"], input[name="password"]').first.fill(password)
-            page.locator('button[type="submit"], button:has-text("Sign in")').first.click()
-            page.wait_for_url("**/app**", timeout=30000)
-            page.wait_for_load_state("networkidle", timeout=30000)
-            time.sleep(3)
+            email_inp = page.locator('input[type="email"], input[name="email"], input[placeholder*="mail" i]').first
+            pwd_inp = page.locator('input[type="password"], input[name="password"]').first
+            email_inp.wait_for(state="visible", timeout=15000)
+            email_inp.click()
+            email_inp.fill(email)
+            pwd_inp.click()
+            pwd_inp.fill(password)
+            page.wait_for_timeout(500)
+
+            submit_btn = page.locator('button[type="submit"], button:has-text("Sign in")').first
+            is_dis = submit_btn.is_disabled()
+            print(f"    Form filled; submit button disabled={is_dis}")
+            submit_btn.click()
+
+            # Poll URL for up to 25s (handles SPA client-side navigation that doesn't trigger 'load')
+            navigated = False
+            for tick in range(50):
+                if "/app" in page.url:
+                    navigated = True
+                    break
+                page.wait_for_timeout(500)
+            if not navigated:
+                # Print safe diagnostic info (URL, visible error text, auth HTTP statuses — never credentials!)
+                body_snip = (page.locator("body").inner_text() or "").strip().replace("\n", " | ")[:400]
+                print(f"    DEBUG: Still at {page.url}", file=sys.stderr)
+                print(f"    DEBUG: Auth HTTP responses: {auth_statuses[-5:]}", file=sys.stderr)
+                print(f"    DEBUG: Visible page text: {body_snip}", file=sys.stderr)
+                # Try direct /app navigation in case session cookie was already set without redirect
+                page.goto("https://bmnreth.com/app", wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(2000)
+                if "/signin" in page.url:
+                    raise RuntimeError(f"Sign-in did not reach /app (auth statuses: {auth_statuses[-3:]}; page text: {body_snip[:200]})")
+            page.wait_for_timeout(3500)
         print(f"    Signed in! Current URL: {page.url}")
 
         # 2. Extract Overview page (/app)
         print("[2/4] Extracting /app Overview & ETH Treasury & RTH Flow ...")
         if not page.url.rstrip("/").endswith("/app"):
-            page.goto("https://bmnreth.com/app", wait_until="networkidle", timeout=45000)
-            time.sleep(3)
+            page.goto("https://bmnreth.com/app", wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(4500)
         ov_dom = page.evaluate(OVERVIEW_JS)
         overview_parsed = parse_overview_text(ov_dom["rawText"])
         print(f"    Captured {len(captured_apis)} overview API payloads.")
 
         # 3. Navigate to /app/options and iterate all expiration buttons
         print("[3/4] Opening https://bmnreth.com/app/options ...")
-        page.goto("https://bmnreth.com/app/options", wait_until="networkidle", timeout=45000)
-        time.sleep(3)
+        page.goto("https://bmnreth.com/app/options", wait_until="domcontentloaded", timeout=45000)
+        # Wait until at least one expiry button appears
+        page.wait_for_timeout(4500)
 
         # Discover all expiration date pills (e.g. "24 Dec 26", "31 Dec 26", ...)
         exp_buttons = page.evaluate(r"""
