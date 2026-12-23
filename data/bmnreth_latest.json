@@ -1,0 +1,1259 @@
+{
+  "fetched_at_bjt": "2026-12-23 14:40 BJT",
+  "fetched_date": "2026-12-23",
+  "source": "bmnreth.com/app & bmnreth.com/app/options",
+  "overview": {
+    "bmnr_price": 12.81,
+    "bmnr_1d": "+2.5%",
+    "bmnr_1w": "+17.8%",
+    "eth_price": 1520.0,
+    "nav_disc": "-17.38%",
+    "nav_per_share": 15.51,
+    "mnav": 0.826,
+    "nav_total": "$9.71B",
+    "mcap": "$8.02B",
+    "eth_held": 6115953,
+    "eth_supply_pct": "5.00%",
+    "eth_per_share": "0.00976 ETH",
+    "shares_per_eth": "102.4 Shares",
+    "bmnr_iv": 92.6,
+    "bmnr_hv": 90.6,
+    "iv_rank": 58.5,
+    "iv_pctile": 59.2,
+    "eth_dvol": 72.1,
+    "btc_held": 216,
+    "beast_val": "$180M",
+    "eightco_val": "$54M",
+    "cash_val": "$211M",
+    "rth_call_prem": "$208.98K",
+    "rth_call_pct": 65.8,
+    "rth_put_prem": "$108.74K",
+    "rth_put_pct": 34.2,
+    "rth_total_prem": "$317.72K",
+    "rth_trades": "1,230",
+    "top_oi_chg": [
+      {
+        "expiry": "19 Feb 27",
+        "type": "Put",
+        "strike": 10,
+        "chg_str": "+11k",
+        "oi_str": "16k"
+      },
+      {
+        "expiry": "17 Jun 27",
+        "type": "Put",
+        "strike": 8,
+        "chg_str": "+4.8k",
+        "oi_str": "5.5k"
+      },
+      {
+        "expiry": "17 Sep 27",
+        "type": "Put",
+        "strike": 10,
+        "chg_str": "+2.7k",
+        "oi_str": "6.0k"
+      },
+      {
+        "expiry": "24 Dec 26",
+        "type": "Call",
+        "strike": 14,
+        "chg_str": "+2.6k",
+        "oi_str": "6.4k"
+      },
+      {
+        "expiry": "15 Jan 27",
+        "type": "Call",
+        "strike": 20,
+        "chg_str": "+2.5k",
+        "oi_str": "29k"
+      }
+    ]
+  },
+  "expiries": [
+    {
+      "atm": {
+        "cIV": "132.36%",
+        "cOI": 6915,
+        "cOIChg": 616,
+        "cPrice": "$0.28",
+        "cVol": 5900,
+        "k": 13,
+        "pIV": "172.17%",
+        "pOI": 662,
+        "pOIChg": 65,
+        "pPrice": "$0.50",
+        "pVol": 265
+      },
+      "callWall": {
+        "k": 13.5,
+        "oi": 7616
+      },
+      "expiry": "24 Dec 26",
+      "maxPain": 13.5,
+      "pcOIRatio": 1.25,
+      "pcVolRatio": 0.934,
+      "putWall": {
+        "k": 12,
+        "oi": 8900
+      },
+      "topCallOI": [
+        {
+          "chg": 2100,
+          "k": 13.5,
+          "oi": 7616
+        },
+        {
+          "chg": 616,
+          "k": 13,
+          "oi": 6915
+        },
+        {
+          "chg": 2600,
+          "k": 14,
+          "oi": 6447
+        },
+        {
+          "chg": -107,
+          "k": 12.5,
+          "oi": 5169
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 1100,
+          "k": 12,
+          "oi": 8900
+        },
+        {
+          "chg": 0,
+          "k": 24,
+          "oi": 7616
+        },
+        {
+          "chg": 12,
+          "k": 11,
+          "oi": 6989
+        },
+        {
+          "chg": 0,
+          "k": 3,
+          "oi": 5169
+        }
+      ],
+      "totalCallOI": 43337,
+      "totalCallOIChg": 5951,
+      "totalCallVol": 15540,
+      "totalPutOI": 54172,
+      "totalPutOIChg": 2228,
+      "totalPutVol": 14520,
+      "statusLine": "24 Dec 26 TTE 1d 14h GMT+8 05:00",
+      "strikeCount": 43
+    },
+    {
+      "atm": {
+        "cIV": "83.43%",
+        "cOI": 2190,
+        "cOIChg": 139,
+        "cPrice": "$0.55",
+        "cVol": 2900,
+        "k": 13,
+        "pIV": "93.45%",
+        "pOI": 1006,
+        "pOIChg": 29,
+        "pPrice": "$0.78",
+        "pVol": 115
+      },
+      "callWall": {
+        "k": 15,
+        "oi": 5646
+      },
+      "expiry": "31 Dec 26",
+      "maxPain": 13,
+      "pcOIRatio": 0.577,
+      "pcVolRatio": 1.407,
+      "putWall": {
+        "k": 12,
+        "oi": 2474
+      },
+      "topCallOI": [
+        {
+          "chg": 1900,
+          "k": 15,
+          "oi": 5646
+        },
+        {
+          "chg": 139,
+          "k": 13,
+          "oi": 2190
+        },
+        {
+          "chg": 100,
+          "k": 17,
+          "oi": 2135
+        },
+        {
+          "chg": 629,
+          "k": 14,
+          "oi": 1637
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 74,
+          "k": 12,
+          "oi": 2474
+        },
+        {
+          "chg": 55,
+          "k": 10,
+          "oi": 1456
+        },
+        {
+          "chg": 29,
+          "k": 13,
+          "oi": 1006
+        },
+        {
+          "chg": 21,
+          "k": 11,
+          "oi": 1001
+        }
+      ],
+      "totalCallOI": 22641,
+      "totalCallOIChg": 4471,
+      "totalCallVol": 7089,
+      "totalPutOI": 13057,
+      "totalPutOIChg": 575,
+      "totalPutVol": 9976,
+      "statusLine": "31 Dec 26 TTE 8d 14h GMT+8 05:00",
+      "strikeCount": 39
+    },
+    {
+      "atm": {
+        "cIV": "84.11%",
+        "cOI": 441,
+        "cOIChg": 29,
+        "cPrice": "$0.83",
+        "cVol": 176,
+        "k": 13,
+        "pIV": "91.42%",
+        "pOI": 120,
+        "pOIChg": 19,
+        "pPrice": "$1.11",
+        "pVol": 18
+      },
+      "callWall": {
+        "k": 15,
+        "oi": 929
+      },
+      "expiry": "08 Jan 27",
+      "maxPain": 12,
+      "pcOIRatio": 0.503,
+      "pcVolRatio": 0.089,
+      "putWall": {
+        "k": 10,
+        "oi": 1033
+      },
+      "topCallOI": [
+        {
+          "chg": 48,
+          "k": 15,
+          "oi": 929
+        },
+        {
+          "chg": -43,
+          "k": 14,
+          "oi": 682
+        },
+        {
+          "chg": -3,
+          "k": 18,
+          "oi": 471
+        },
+        {
+          "chg": 55,
+          "k": 17,
+          "oi": 445
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 647,
+          "k": 10,
+          "oi": 1033
+        },
+        {
+          "chg": 30,
+          "k": 12,
+          "oi": 404
+        },
+        {
+          "chg": 10,
+          "k": 11,
+          "oi": 197
+        },
+        {
+          "chg": 0,
+          "k": 14,
+          "oi": 129
+        }
+      ],
+      "totalCallOI": 4425,
+      "totalCallOIChg": 135,
+      "totalCallVol": 3174,
+      "totalPutOI": 2224,
+      "totalPutOIChg": 745,
+      "totalPutVol": 282,
+      "statusLine": "08 Jan 27 TTE 16d 14h GMT+8 05:00",
+      "strikeCount": 36
+    },
+    {
+      "atm": {
+        "cIV": "87.71%",
+        "cOI": 3915,
+        "cOIChg": -300,
+        "cPrice": "$1.03",
+        "cVol": 2400,
+        "k": 13,
+        "pIV": "91.90%",
+        "pOI": 3796,
+        "pOIChg": 27,
+        "pPrice": "$1.33",
+        "pVol": 3
+      },
+      "callWall": {
+        "k": 25,
+        "oi": 47924
+      },
+      "expiry": "15 Jan 27",
+      "maxPain": 16,
+      "pcOIRatio": 0.172,
+      "pcVolRatio": 0.201,
+      "putWall": {
+        "k": 18,
+        "oi": 16617
+      },
+      "topCallOI": [
+        {
+          "chg": -371,
+          "k": 25,
+          "oi": 47924
+        },
+        {
+          "chg": -3,
+          "k": 35,
+          "oi": 46335
+        },
+        {
+          "chg": -12,
+          "k": 30,
+          "oi": 35426
+        },
+        {
+          "chg": -15,
+          "k": 40,
+          "oi": 30481
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": -12,
+          "k": 18,
+          "oi": 16617
+        },
+        {
+          "chg": 14,
+          "k": 10,
+          "oi": 12926
+        },
+        {
+          "chg": -1,
+          "k": 15,
+          "oi": 8156
+        },
+        {
+          "chg": 36,
+          "k": 12,
+          "oi": 7243
+        }
+      ],
+      "totalCallOI": 493868,
+      "totalCallOIChg": 1293,
+      "totalCallVol": 10785,
+      "totalPutOI": 84806,
+      "totalPutOIChg": 788,
+      "totalPutVol": 2173,
+      "statusLine": "15 Jan 27 TTE 23d 14h GMT+8 05:00",
+      "strikeCount": 64
+    },
+    {
+      "atm": {
+        "cIV": "81.49%",
+        "cOI": 558,
+        "cOIChg": 4,
+        "cPrice": "$1.04",
+        "cVol": 10,
+        "k": 13,
+        "pIV": "93.62%",
+        "pOI": 210,
+        "pOIChg": 38,
+        "pPrice": "$1.61",
+        "pVol": 4
+      },
+      "callWall": {
+        "k": 14,
+        "oi": 1296
+      },
+      "expiry": "22 Jan 27",
+      "maxPain": 12,
+      "pcOIRatio": 0.462,
+      "pcVolRatio": 0.344,
+      "putWall": {
+        "k": 9,
+        "oi": 500
+      },
+      "topCallOI": [
+        {
+          "chg": 6,
+          "k": 14,
+          "oi": 1296
+        },
+        {
+          "chg": 7,
+          "k": 12,
+          "oi": 648
+        },
+        {
+          "chg": 0,
+          "k": 11,
+          "oi": 619
+        },
+        {
+          "chg": 4,
+          "k": 13,
+          "oi": 558
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 1,
+          "k": 9,
+          "oi": 500
+        },
+        {
+          "chg": 12,
+          "k": 12,
+          "oi": 433
+        },
+        {
+          "chg": 1,
+          "k": 14,
+          "oi": 408
+        },
+        {
+          "chg": 16,
+          "k": 11,
+          "oi": 246
+        }
+      ],
+      "totalCallOI": 4799,
+      "totalCallOIChg": 100,
+      "totalCallVol": 413,
+      "totalPutOI": 2216,
+      "totalPutOIChg": 88,
+      "totalPutVol": 142,
+      "statusLine": "22 Jan 27 TTE 30d 14h GMT+8 05:00",
+      "strikeCount": 25
+    },
+    {
+      "atm": {
+        "cIV": "86.36%",
+        "cOI": 180,
+        "cOIChg": 11,
+        "cPrice": "$1.35",
+        "cVol": 367,
+        "k": 13,
+        "pIV": "92.98%",
+        "pOI": 96,
+        "pOIChg": 5,
+        "pPrice": "$1.76",
+        "pVol": 198
+      },
+      "callWall": {
+        "k": 11,
+        "oi": 460
+      },
+      "expiry": "29 Jan 27",
+      "maxPain": 11,
+      "pcOIRatio": 0.29,
+      "pcVolRatio": 0.346,
+      "putWall": {
+        "k": 7,
+        "oi": 142
+      },
+      "topCallOI": [
+        {
+          "chg": -1,
+          "k": 11,
+          "oi": 460
+        },
+        {
+          "chg": 5,
+          "k": 15,
+          "oi": 269
+        },
+        {
+          "chg": 183,
+          "k": 17,
+          "oi": 229
+        },
+        {
+          "chg": 11,
+          "k": 13,
+          "oi": 180
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 3,
+          "k": 7,
+          "oi": 142
+        },
+        {
+          "chg": 5,
+          "k": 13,
+          "oi": 96
+        },
+        {
+          "chg": 22,
+          "k": 10,
+          "oi": 62
+        },
+        {
+          "chg": 6,
+          "k": 11,
+          "oi": 61
+        }
+      ],
+      "totalCallOI": 1909,
+      "totalCallOIChg": 296,
+      "totalCallVol": 1163,
+      "totalPutOI": 553,
+      "totalPutOIChg": 54,
+      "totalPutVol": 402,
+      "statusLine": "29 Jan 27 TTE 37d 14h GMT+8 05:00",
+      "strikeCount": 24
+    },
+    {
+      "atm": {
+        "cIV": "84.13%",
+        "cOI": 4350,
+        "cOIChg": 19,
+        "cPrice": "$1.64",
+        "cVol": 376,
+        "k": 13,
+        "pIV": "84.98%",
+        "pOI": 1214,
+        "pOIChg": -7,
+        "pPrice": "$1.85",
+        "pVol": 122
+      },
+      "callWall": {
+        "k": 30,
+        "oi": 18311
+      },
+      "expiry": "19 Feb 27",
+      "maxPain": 15,
+      "pcOIRatio": 0.449,
+      "pcVolRatio": 0.349,
+      "putWall": {
+        "k": 10,
+        "oi": 16370
+      },
+      "topCallOI": [
+        {
+          "chg": -160,
+          "k": 30,
+          "oi": 18311
+        },
+        {
+          "chg": 1100,
+          "k": 20,
+          "oi": 17543
+        },
+        {
+          "chg": 53,
+          "k": 25,
+          "oi": 8744
+        },
+        {
+          "chg": 19,
+          "k": 13,
+          "oi": 4350
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 11000,
+          "k": 10,
+          "oi": 16370
+        },
+        {
+          "chg": 248,
+          "k": 12,
+          "oi": 2419
+        },
+        {
+          "chg": 211,
+          "k": 9,
+          "oi": 2187
+        },
+        {
+          "chg": 1,
+          "k": 17,
+          "oi": 2128
+        }
+      ],
+      "totalCallOI": 88827,
+      "totalCallOIChg": 2044,
+      "totalCallVol": 4344,
+      "totalPutOI": 39873,
+      "totalPutOIChg": 11890,
+      "totalPutVol": 1516,
+      "statusLine": "19 Feb 27 TTE 58d 14h GMT+8 05:00",
+      "strikeCount": 36
+    },
+    {
+      "atm": {
+        "cIV": "85.09%",
+        "cOI": 1358,
+        "cOIChg": 14,
+        "cPrice": "$2.07",
+        "cVol": 348,
+        "k": 13,
+        "pIV": "83.96%",
+        "pOI": 2091,
+        "pOIChg": 22,
+        "pPrice": "$2.36",
+        "pVol": 66
+      },
+      "callWall": {
+        "k": 20,
+        "oi": 19387
+      },
+      "expiry": "19 Mar 27",
+      "maxPain": 16,
+      "pcOIRatio": 0.298,
+      "pcVolRatio": 0.203,
+      "putWall": {
+        "k": 10,
+        "oi": 3977
+      },
+      "topCallOI": [
+        {
+          "chg": 93,
+          "k": 20,
+          "oi": 19387
+        },
+        {
+          "chg": 33,
+          "k": 25,
+          "oi": 19182
+        },
+        {
+          "chg": 155,
+          "k": 30,
+          "oi": 6562
+        },
+        {
+          "chg": 47,
+          "k": 18,
+          "oi": 5043
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 164,
+          "k": 10,
+          "oi": 3977
+        },
+        {
+          "chg": 4,
+          "k": 15,
+          "oi": 3182
+        },
+        {
+          "chg": 22,
+          "k": 13,
+          "oi": 2091
+        },
+        {
+          "chg": 585,
+          "k": 12,
+          "oi": 1972
+        }
+      ],
+      "totalCallOI": 85306,
+      "totalCallOIChg": 448,
+      "totalCallVol": 3180,
+      "totalPutOI": 25389,
+      "totalPutOIChg": 2070,
+      "totalPutVol": 644,
+      "statusLine": "19 Mar 27 TTE 86d 13h GMT+8 05:00",
+      "strikeCount": 37
+    },
+    {
+      "atm": {
+        "cIV": "80.65%",
+        "cOI": 853,
+        "cOIChg": -1,
+        "cPrice": "$2.38",
+        "cVol": 9,
+        "k": 13,
+        "pIV": "87.84%",
+        "pOI": 1252,
+        "pOIChg": 0,
+        "pPrice": "$2.95",
+        "pVol": 1
+      },
+      "callWall": {
+        "k": 25,
+        "oi": 2217
+      },
+      "expiry": "21 May 27",
+      "maxPain": 18,
+      "pcOIRatio": 0.755,
+      "pcVolRatio": 0.568,
+      "putWall": {
+        "k": 8,
+        "oi": 2061
+      },
+      "topCallOI": [
+        {
+          "chg": -19,
+          "k": 25,
+          "oi": 2217
+        },
+        {
+          "chg": 17,
+          "k": 40,
+          "oi": 2158
+        },
+        {
+          "chg": 0,
+          "k": 19,
+          "oi": 1247
+        },
+        {
+          "chg": 0,
+          "k": 20,
+          "oi": 1058
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 0,
+          "k": 8,
+          "oi": 2061
+        },
+        {
+          "chg": -9,
+          "k": 11,
+          "oi": 1574
+        },
+        {
+          "chg": 0,
+          "k": 16,
+          "oi": 1425
+        },
+        {
+          "chg": 0,
+          "k": 13,
+          "oi": 1252
+        }
+      ],
+      "totalCallOI": 18081,
+      "totalCallOIChg": 89,
+      "totalCallVol": 1317,
+      "totalPutOI": 13656,
+      "totalPutOIChg": 130,
+      "totalPutVol": 748,
+      "statusLine": "21 May 27 TTE 149d 13h GMT+8 05:00",
+      "strikeCount": 33
+    },
+    {
+      "atm": {
+        "cIV": "84.85%",
+        "cOI": 5495,
+        "cOIChg": 90,
+        "cPrice": "$3.00",
+        "cVol": 85,
+        "k": 13,
+        "pIV": "88.81%",
+        "pOI": 369,
+        "pOIChg": 0,
+        "pPrice": "$3.15",
+        "pVol": 6
+      },
+      "callWall": {
+        "k": 40,
+        "oi": 7936
+      },
+      "expiry": "17 Jun 27",
+      "maxPain": 15,
+      "pcOIRatio": 0.458,
+      "pcVolRatio": 0.331,
+      "putWall": {
+        "k": 8,
+        "oi": 5493
+      },
+      "topCallOI": [
+        {
+          "chg": -9,
+          "k": 40,
+          "oi": 7936
+        },
+        {
+          "chg": 16,
+          "k": 20,
+          "oi": 7709
+        },
+        {
+          "chg": 1700,
+          "k": 15,
+          "oi": 5968
+        },
+        {
+          "chg": 90,
+          "k": 13,
+          "oi": 5495
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 4800,
+          "k": 8,
+          "oi": 5493
+        },
+        {
+          "chg": -4,
+          "k": 16,
+          "oi": 3048
+        },
+        {
+          "chg": 32,
+          "k": 10,
+          "oi": 2064
+        },
+        {
+          "chg": 16,
+          "k": 11,
+          "oi": 1830
+        }
+      ],
+      "totalCallOI": 49425,
+      "totalCallOIChg": 1765,
+      "totalCallVol": 3575,
+      "totalPutOI": 22622,
+      "totalPutOIChg": 4860,
+      "totalPutVol": 1182,
+      "statusLine": "17 Jun 27 TTE 176d 13h GMT+8 05:00",
+      "strikeCount": 34
+    },
+    {
+      "atm": {
+        "cIV": "82.38%",
+        "cOI": 5,
+        "cOIChg": 0,
+        "cPrice": "$3.24",
+        "cVol": 3,
+        "k": 13,
+        "pIV": "86.26%",
+        "pOI": 0,
+        "pOIChg": 0,
+        "pPrice": "$3.42",
+        "pVol": 0
+      },
+      "callWall": {
+        "k": 19,
+        "oi": 88
+      },
+      "expiry": "20 Aug 27",
+      "maxPain": 15,
+      "pcOIRatio": 0.233,
+      "pcVolRatio": 1.258,
+      "putWall": {
+        "k": 19,
+        "oi": 16
+      },
+      "topCallOI": [
+        {
+          "chg": 2,
+          "k": 19,
+          "oi": 88
+        },
+        {
+          "chg": 0,
+          "k": 15,
+          "oi": 51
+        },
+        {
+          "chg": 0,
+          "k": 13,
+          "oi": 5
+        },
+        {
+          "chg": 0,
+          "k": 12,
+          "oi": 3
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 1,
+          "k": 19,
+          "oi": 16
+        },
+        {
+          "chg": 2,
+          "k": 12,
+          "oi": 15
+        },
+        {
+          "chg": 0,
+          "k": 15,
+          "oi": 3
+        },
+        {
+          "chg": 1,
+          "k": 18,
+          "oi": 1
+        }
+      ],
+      "totalCallOI": 150,
+      "totalCallOIChg": 3,
+      "totalCallVol": 62,
+      "totalPutOI": 35,
+      "totalPutOIChg": 4,
+      "totalPutVol": 78,
+      "statusLine": "20 Aug 27 TTE 240d 13h GMT+8 05:00",
+      "strikeCount": 17
+    },
+    {
+      "atm": {
+        "cIV": "80.61%",
+        "cOI": 1005,
+        "cOIChg": -32,
+        "cPrice": "$3.45",
+        "cVol": 21,
+        "k": 13,
+        "pIV": "86.45%",
+        "pOI": 748,
+        "pOIChg": 0,
+        "pPrice": "$3.70",
+        "pVol": 1
+      },
+      "callWall": {
+        "k": 25,
+        "oi": 1877
+      },
+      "expiry": "17 Sep 27",
+      "maxPain": 15,
+      "pcOIRatio": 0.757,
+      "pcVolRatio": 2.361,
+      "putWall": {
+        "k": 10,
+        "oi": 5974
+      },
+      "topCallOI": [
+        {
+          "chg": 0,
+          "k": 25,
+          "oi": 1877
+        },
+        {
+          "chg": 75,
+          "k": 20,
+          "oi": 1533
+        },
+        {
+          "chg": 21,
+          "k": 40,
+          "oi": 1430
+        },
+        {
+          "chg": 3,
+          "k": 35,
+          "oi": 1261
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 2700,
+          "k": 10,
+          "oi": 5974
+        },
+        {
+          "chg": 61,
+          "k": 15,
+          "oi": 1079
+        },
+        {
+          "chg": 0,
+          "k": 13,
+          "oi": 748
+        },
+        {
+          "chg": 0,
+          "k": 25,
+          "oi": 685
+        }
+      ],
+      "totalCallOI": 14291,
+      "totalCallOIChg": 455,
+      "totalCallVol": 809,
+      "totalPutOI": 10819,
+      "totalPutOIChg": 3035,
+      "totalPutVol": 1910,
+      "statusLine": "17 Sep 27 TTE 268d 13h GMT+8 05:00",
+      "strikeCount": 23
+    },
+    {
+      "atm": {
+        "cIV": "84.61%",
+        "cOI": 4003,
+        "cOIChg": 34,
+        "cPrice": "$4.47",
+        "cVol": 22,
+        "k": 13,
+        "pIV": "83.06%",
+        "pOI": 2168,
+        "pOIChg": 1,
+        "pPrice": "$4.21",
+        "pVol": 80
+      },
+      "callWall": {
+        "k": 95,
+        "oi": 47527
+      },
+      "expiry": "21 Jan 28",
+      "maxPain": 20,
+      "pcOIRatio": 0.296,
+      "pcVolRatio": 0.287,
+      "putWall": {
+        "k": 15,
+        "oi": 24038
+      },
+      "topCallOI": [
+        {
+          "chg": 301,
+          "k": 95,
+          "oi": 47527
+        },
+        {
+          "chg": 1100,
+          "k": 50,
+          "oi": 32720
+        },
+        {
+          "chg": 3,
+          "k": 20,
+          "oi": 27208
+        },
+        {
+          "chg": 272,
+          "k": 30,
+          "oi": 22508
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 17,
+          "k": 15,
+          "oi": 24038
+        },
+        {
+          "chg": -2,
+          "k": 20,
+          "oi": 13223
+        },
+        {
+          "chg": 1900,
+          "k": 10,
+          "oi": 8839
+        },
+        {
+          "chg": 0,
+          "k": 30,
+          "oi": 6727
+        }
+      ],
+      "totalCallOI": 287453,
+      "totalCallOIChg": 1444,
+      "totalCallVol": 2178,
+      "totalPutOI": 84990,
+      "totalPutOIChg": 1899,
+      "totalPutVol": 624,
+      "statusLine": "21 Jan 28 TTE 394d 14h GMT+8 05:00",
+      "strikeCount": 28
+    },
+    {
+      "atm": {
+        "cIV": "80.90%",
+        "cOI": 2158,
+        "cOIChg": 151,
+        "cPrice": "$4.85",
+        "cVol": 11,
+        "k": 13,
+        "pIV": "81.51%",
+        "pOI": 18171,
+        "pOIChg": 0,
+        "pPrice": "$4.75",
+        "pVol": 1
+      },
+      "callWall": {
+        "k": 40,
+        "oi": 17898
+      },
+      "expiry": "16 Jun 28",
+      "maxPain": 25,
+      "pcOIRatio": 0.746,
+      "pcVolRatio": 0.55,
+      "putWall": {
+        "k": 13,
+        "oi": 18171
+      },
+      "topCallOI": [
+        {
+          "chg": 0,
+          "k": 40,
+          "oi": 17898
+        },
+        {
+          "chg": -4,
+          "k": 37,
+          "oi": 11014
+        },
+        {
+          "chg": -2,
+          "k": 25,
+          "oi": 5802
+        },
+        {
+          "chg": 6,
+          "k": 30,
+          "oi": 4542
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": 0,
+          "k": 13,
+          "oi": 18171
+        },
+        {
+          "chg": 0,
+          "k": 25,
+          "oi": 5967
+        },
+        {
+          "chg": 0,
+          "k": 37,
+          "oi": 5211
+        },
+        {
+          "chg": 2,
+          "k": 15,
+          "oi": 4982
+        }
+      ],
+      "totalCallOI": 58970,
+      "totalCallOIChg": 176,
+      "totalCallVol": 218,
+      "totalPutOI": 43977,
+      "totalPutOIChg": 201,
+      "totalPutVol": 120,
+      "statusLine": "16 Jun 28 TTE 541d 13h GMT+8 05:00",
+      "strikeCount": 15
+    },
+    {
+      "atm": {
+        "cIV": "81.31%",
+        "cOI": 1104,
+        "cOIChg": 0,
+        "cPrice": "$5.70",
+        "cVol": 153,
+        "k": 13,
+        "pIV": "82.70%",
+        "pOI": 2796,
+        "pOIChg": -42,
+        "pPrice": "$5.35",
+        "pVol": 2
+      },
+      "callWall": {
+        "k": 40,
+        "oi": 13885
+      },
+      "expiry": "19 Jan 29",
+      "maxPain": 15,
+      "pcOIRatio": 0.288,
+      "pcVolRatio": 2.446,
+      "putWall": {
+        "k": 13,
+        "oi": 2796
+      },
+      "topCallOI": [
+        {
+          "chg": 335,
+          "k": 40,
+          "oi": 13885
+        },
+        {
+          "chg": 23,
+          "k": 20,
+          "oi": 7815
+        },
+        {
+          "chg": 201,
+          "k": 25,
+          "oi": 2963
+        },
+        {
+          "chg": 112,
+          "k": 15,
+          "oi": 2476
+        }
+      ],
+      "topPutOI": [
+        {
+          "chg": -42,
+          "k": 13,
+          "oi": 2796
+        },
+        {
+          "chg": -99,
+          "k": 10,
+          "oi": 2622
+        },
+        {
+          "chg": 0,
+          "k": 15,
+          "oi": 1140
+        },
+        {
+          "chg": 3,
+          "k": 35,
+          "oi": 647
+        }
+      ],
+      "totalCallOI": 37028,
+      "totalCallOIChg": 687,
+      "totalCallVol": 984,
+      "totalPutOI": 10653,
+      "totalPutOIChg": -132,
+      "totalPutVol": 2407,
+      "statusLine": "19 Jan 29 TTE 758d 14h GMT+8 05:00",
+      "strikeCount": 15
+    }
+  ]
+}
