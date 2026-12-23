@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.chrome-profile/
+.browser-profile/
+*_raw.png
+cboe_bmnr_raw.json
+cboe_bmnr_options.csv
+*.log
+.DS_Store
