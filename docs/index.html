@@ -3,58 +3,58 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>BMNR (BitMine) bmnreth.com 全生态白色总看板</title>
+<title>BMNR (BitMine) 融合全生态总看板（ETH国库/mNAV + 全15期 GEX/最大痛点）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: #f2f5f9;
-    color: #0f172a;
-    font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    padding: 20px 24px 28px;
+    background: #f2f5f9; color: #0f172a;
+    font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; padding: 20px 24px 28px;
   }
-  .canvas {
-    width: 1812px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
+  .canvas { width: 1812px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
   .header-card {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
-    padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
-    gap: 18px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 18px;
+    padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.03);
   }
-  .header-left { display: flex; flex-direction: column; gap: 7px; flex: 1; }
-  .top-badges { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .header-left { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .top-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill-dark { background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
   .pill-teal { background: #0d9488; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
   .pill-red { background: #e11d48; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 13px; border-radius: 999px; }
-  .nav-link {
-    background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700;
-    padding: 3.5px 11px; border-radius: 999px; text-decoration: none;
-  }
-  .meta-line { font-size: 12px; color: #64748b; font-family: "DejaVu Sans Mono","Consolas","Noto Sans CJK SC",monospace; }
-  .main-title { font-size: 26px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
-  .sub-title { font-size: 13px; color: #475569; line-height: 1.45; }
+  .nav-link { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 11.5px; font-weight: 700; padding: 3.5px 11px; border-radius: 999px; text-decoration: none; }
+  .meta-line { font-size: 11.8px; color: #64748b; font-family: "DejaVu Sans Mono",Consolas,"Noto Sans CJK SC",monospace; }
+  .main-title { font-size: 25.5px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+  .sub-title { font-size: 13px; color: #475569; }
 
-  .header-kpis { display: flex; gap: 11px; align-items: stretch; }
+  .header-kpis { display: flex; gap: 11px; }
   .kpi-box { border-radius: 14px; padding: 12px 16px; min-width: 210px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
-  .kpi-dark { background: linear-gradient(135deg, #0d1629 0%, #172542 100%); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.14); }
+  .kpi-dark { background: linear-gradient(135deg, #0d1629, #172542); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.14); }
   .kpi-teal { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; }
   .kpi-warm { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
   .kpi-lbl { font-size: 11px; font-weight: 700; text-align: right; opacity: 0.85; }
   .kpi-val-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; }
-  .kpi-big { font-size: 26px; font-weight: 800; font-family: "DejaVu Sans Mono","Consolas",monospace; font-variant-numeric: tabular-nums; }
+  .kpi-big { font-size: 26px; font-weight: 800; font-family: "DejaVu Sans Mono",Consolas,monospace; font-variant-numeric: tabular-nums; }
   .kpi-tag-g { background: rgba(16,185,129,0.22); color: #34d399; font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-family: Consolas,monospace; }
   .kpi-tag-r { background: #ffe4e6; color: #be123c; font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; font-family: Consolas,monospace; }
-  .kpi-sub { font-size: 11px; text-align: right; font-family: "DejaVu Sans Mono","Consolas","Noto Sans CJK SC",monospace; opacity: 0.88; }
+  .kpi-sub { font-size: 11px; text-align: right; font-family: Consolas,"Noto Sans CJK SC",monospace; opacity: 0.88; }
+
+  /* Full-Width ETH Treasury & mNAV Strip */
+  .mnav-strip {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 20px;
+    display: grid; grid-template-columns: 1.55fr 1.15fr 1.1fr 1.1fr 0.95fr; gap: 16px; align-items: center;
+  }
+  .ms-cell { display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #eef2f6; padding-right: 14px; }
+  .ms-cell:last-child { border-right: none; padding-right: 0; }
+  .ms-lbl { font-size: 11px; color: #64748b; font-weight: 700; }
+  .ms-val { font-size: 15px; font-weight: 800; color: #0f172a; font-family: Consolas,"Noto Sans CJK SC",monospace; }
+  .ms-sub { font-size: 11px; color: #475569; font-family: Consolas,"Noto Sans CJK SC",monospace; }
+  .mnav-track { position: relative; height: 22px; background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 65%, #fee2e2 100%); border-radius: 7px; border: 1px solid #cbd5e1; }
 
   .insights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
   .insight-card {
-    background: linear-gradient(155deg, #0b1324 0%, #111d35 100%);
-    border: 1px solid #1e2d4a; border-radius: 15px; padding: 15px 17px;
-    color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;
+    background: linear-gradient(155deg, #0b1324, #111d35); border: 1px solid #1e2d4a;
+    border-radius: 15px; padding: 15px 17px; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;
   }
   .insight-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .insight-title { font-size: 13.4px; font-weight: 800; }
@@ -64,262 +64,321 @@
   .p-amber { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
   .p-rose  { background: rgba(244,63,94,0.18);  color: #fb7185; border: 1px solid rgba(251,113,133,0.3); }
   .p-sky   { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
-  .insight-body { font-size: 12.4px; line-height: 1.6; color: #cbd5e1; }
-  .insight-body strong { color: #ffffff; }
+  .insight-body { font-size: 12.3px; line-height: 1.6; color: #cbd5e1; }
+  .insight-body strong { color: #fff; }
 
-  .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .panel-card {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
-    padding: 18px 22px 15px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-  .panel-title { font-size: 16px; font-weight: 800; color: #0f172a; }
-  .panel-sub { font-size: 12px; color: #64748b; margin-top: 3px; }
-
-  .treasury-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 14px; margin-top: 4px; }
-  .sub-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-  .sub-box-title { font-size: 12.5px; font-weight: 800; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
-  .mini-pill { font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
-  .mp-teal { background: #ccfbf1; color: #0f766e; } .mp-rose { background: #ffe4e6; color: #be123c; } .mp-blue { background: #dbeafe; color: #1d4ed8; }
-  .nav-bar-wrap { height: 14px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; }
-  .asset-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 11.6px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
-  .akv-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 3px; }
-  .akv-k { color: #475569; } .akv-v { font-weight: 800; color: #0f172a; }
-  .mnav-track { position: relative; height: 24px; background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 65%, #fee2e2 100%); border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 2px; }
-  .mnav-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: #64748b; font-family: Consolas,monospace; margin-top: 3px; }
-  .flow-bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; }
-  .chg-list { display: flex; flex-direction: column; gap: 5.5px; }
-  .chg-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5.5px 9px; font-size: 11.8px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
-  .chg-name { font-weight: 700; color: #0f172a; } .chg-delta { color: #64748b; font-size: 11px; }
-  .chg-num-p { font-weight: 800; color: #e11d48; } .chg-num-c { font-weight: 800; color: #059669; }
-
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 20px 12px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .chart-title { font-size: 15.8px; font-weight: 800; color: #0f172a; }
+  .chart-sub { font-size: 11.8px; color: #64748b; margin-top: 2px; }
+  .spot-badge { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 8px; font-family: Consolas,monospace; white-space: nowrap; }
   .toggle-group { display: inline-flex; background: #f1f5f9; border-radius: 999px; padding: 3px; gap: 2px; }
-  .toggle-btn { border: none; background: transparent; color: #475569; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-  .toggle-btn.active { background: #0f172a; color: #ffffff; }
-  .chart-legend { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; font-size: 11.5px; color: #475569; font-weight: 600; }
+  .toggle-btn { border: none; background: transparent; color: #475569; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .toggle-btn.active { background: #0f172a; color: #fff; }
+  .chart-legend { display: flex; align-items: center; gap: 16px; margin-bottom: 5px; font-size: 11.5px; color: #475569; font-weight: 600; }
   .lg-item { display: inline-flex; align-items: center; gap: 6px; }
   .lg-swatch { width: 16px; height: 6px; border-radius: 3px; display: inline-block; }
+  .lg-dash { width: 16px; height: 0; border-top: 2px dashed #64748b; display: inline-block; }
 
-  .table-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 22px 15px; }
+  .table-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 22px 14px; }
   .table-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
-  .table-title { font-size: 17px; font-weight: 800; color: #0f172a; }
-  .table-sub { font-size: 12.2px; color: #64748b; margin-top: 2px; }
+  .table-title { font-size: 16.8px; font-weight: 800; color: #0f172a; }
+  .table-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
   .tbadges { display: flex; gap: 8px; }
   .sp-green { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
   .sp-rose  { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
   .sp-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
 
   table.master-tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  table.master-tbl thead th { background: #f8fafc; color: #475569; font-size: 12px; font-weight: 700; padding: 10px 10px; text-align: right; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
-  table.master-tbl thead th:nth-child(1), table.master-tbl thead th:nth-child(8) { text-align: left; }
-  table.master-tbl thead th:nth-child(3) { text-align: center; }
+  table.master-tbl thead th { background: #f8fafc; color: #475569; font-size: 11.8px; font-weight: 700; padding: 9.5px 9px; text-align: right; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+  table.master-tbl thead th:nth-child(1), table.master-tbl thead th:nth-child(2) { text-align: left; }
+  table.master-tbl thead th:nth-child(4) { text-align: center; }
   table.master-tbl tbody tr { border-bottom: 1px solid #eef2f6; }
   table.master-tbl tbody tr.row-major { background: #f0f9ff; }
   table.master-tbl tbody tr.row-alert { background: #fff8f8; }
-  table.master-tbl tbody td { padding: 8.5px 10px; vertical-align: middle; }
+  table.master-tbl tbody td { padding: 8px 9px; vertical-align: middle; }
 
-  .col-exp { text-align: left; min-width: 192px; }
+  .col-exp { text-align: left; min-width: 175px; }
   .exp-top { display: flex; align-items: baseline; gap: 6px; }
-  .exp-date { font-size: 13.2px; font-weight: 800; color: #0f172a; font-family: Consolas,monospace; }
-  .dte-txt { font-size: 11px; color: #94a3b8; font-weight: 600; font-family: Consolas,monospace; }
-  .exp-tag { font-size: 11.2px; color: #64748b; margin-top: 2px; }
+  .exp-date { font-size: 13px; font-weight: 800; color: #0f172a; font-family: Consolas,monospace; }
+  .dte-txt { font-size: 11px; color: #94a3b8; font-weight: 600; }
+  .exp-tag { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .pill { display: inline-block; font-size: 11.2px; font-weight: 700; padding: 2.5px 9px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; white-space: nowrap; }
+  .badge-pos { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+  .badge-neg { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
   .num-col { text-align: right; font-family: Consolas,"Noto Sans CJK SC",monospace; }
   .val-main { font-size: 13px; font-weight: 700; color: #0f172a; }
-  .val-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
-  .mp-col { font-size: 13.8px; font-weight: 800; color: #1d4ed8; }
+  .val-sub { font-size: 10.8px; color: #64748b; margin-top: 2px; }
+  .val-sub-dark { font-size: 11.5px; color: #334155; font-weight: 600; }
+  .mp-col { font-size: 13.5px; font-weight: 800; color: #1d4ed8; }
   .txt-rose { color: #e11d48 !important; } .txt-blue { color: #0369a1 !important; }
   .wall-col { text-align: center; white-space: nowrap; font-family: Consolas,monospace; }
-  .wall-c { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11.8px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
-  .wall-p { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; font-size: 11.8px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
-  .wall-c small, .wall-p small { font-weight: 600; opacity: 0.78; }
+  .wall-c { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .wall-p { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
   .wall-sep { color: #cbd5e1; margin: 0 3px; font-weight: 700; }
-  .pill { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; font-family: Consolas,monospace; }
-  .badge-pos { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-  .badge-rose { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
-  .badge-neu { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
   .pc-hot { color: #e11d48; font-weight: 800; } .pc-bull { color: #059669; font-weight: 800; } .pc-mid { color: #475569; font-weight: 700; }
-  .note-col { text-align: left; font-size: 11.5px; color: #334155; font-family: Consolas,"Noto Sans CJK SC",monospace; max-width: 280px; }
-  table.master-tbl tfoot td { background: #f8fafc; border-top: 2px solid #cbd5e1; padding: 10px 10px; font-weight: 800; font-size: 12.2px; color: #0f172a; font-family: Consolas,"Noto Sans CJK SC",monospace; }
+  table.master-tbl tfoot td { background: #f8fafc; border-top: 2px solid #cbd5e1; padding: 9.5px 9px; font-weight: 800; font-size: 12px; color: #0f172a; font-family: Consolas,"Noto Sans CJK SC",monospace; }
 
   .phases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .phase-card { border-radius: 14px; padding: 15px 19px; display: flex; flex-direction: column; gap: 7px; }
+  .phase-card { border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
   .phase-1 { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #10b981; }
   .phase-2 { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; }
   .phase-3 { background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid #e11d48; }
   .phase-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .phase-title { font-size: 14px; font-weight: 800; }
+  .phase-title { font-size: 13.8px; font-weight: 800; }
   .pt-1 { color: #065f46; } .pt-2 { color: #1e40af; } .pt-3 { color: #9f1239; }
-  .phase-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
+  .phase-pill { font-size: 11px; font-weight: 700; padding: 2.5px 9px; border-radius: 999px; font-family: Consolas,"Noto Sans CJK SC",monospace; }
   .pp-1 { background: #dcfce7; color: #15803d; } .pp-2 { background: #dbeafe; color: #1d4ed8; } .pp-3 { background: #ffe4e6; color: #be123c; }
-  .phase-body { font-size: 12.4px; line-height: 1.62; color: #334155; }
+  .phase-body { font-size: 12.2px; line-height: 1.6; color: #334155; }
   .phase-body strong { color: #0f172a; }
-  .footer-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px 0; font-size: 11.5px; color: #64748b; font-family: Consolas,"Noto Sans CJK SC",monospace; }
+  .footer-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 6px 0; font-size: 11.4px; color: #64748b; font-family: Consolas,"Noto Sans CJK SC",monospace; }
 </style>
 </head>
 <body>
 <div class="canvas">
+
+  <!-- TOP HEADER -->
   <div class="header-card">
     <div class="header-left">
       <div class="top-badges">
-        <span class="pill-dark">bmnreth.com 全生态总看板 · 云端自动更新</span>
-        <span class="pill-teal">ETH国库 + mNAV + 24H权利金流 + 全15期期权</span>
-        <span class="pill-red">核心异动：mNAV 0.826 (-17.38%) · 27/02/19 Put +1.19万 · 全链净增 +4.78万</span>
+        <span class="pill-dark">BMNR 双源融合全生态总看板 · 云端全自动</span>
+        <span class="pill-teal">bmnrmnavtracker ETH国库/mNAV + CBOE OPRA 全15期 GEX/最大痛点</span>
+        <span class="pill-red">核心快照：mNAV 0.801× (-19.9%) · 15/15 正Gamma · P/C 0.27</span>
         <a class="nav-link" href="./latest.png" target="_blank">⬇ 高清 PNG</a>
         <a class="nav-link" href="./mnav.html">📡 实时 mNAV 监控</a>
       </div>
-      <div class="meta-line">快照时间：2026-12-23 14:40 BJT ｜ 数据源：bmnreth.com/app &amp; /app/options（全15到期日 938 合约自动采集）</div>
-      <h1 class="main-title">BMNR (BitMine) ETH 国库折价、24H 资金流与全15到期日期权全景总看板</h1>
+      <div class="meta-line">快照时间：2026-12-23 16:25 BJT ｜ 公开双源零验证码直采：bmnrmnavtracker.com + CBOE OPRA（全15期 938 合约 100% 无截断）</div>
+      <h1 class="main-title">BMNR (BitMine) ETH 国库折价、Gamma 敞口与全15到期日期权全维度总看板</h1>
       <div class="sub-title">
-        ETH 国库 <strong>6,115,953 ETH</strong>（占全网 <strong>5.00%</strong>，市值 $9.30B，总 NAV $9.71B / $15.51每股）｜ 全15期总持仓 <strong>161.96万</strong>（日净增 <strong>+4.78万</strong> · Call 74.7%）、24H 成交 <strong>9.16万</strong>（P/C 0.67）
+        ETH 国库 <strong>6.12M ETH</strong>（NAV $9.80B / $15.90每股，质押 5.23M ETH · 85%）｜ 全链总持仓 <strong>161.10万</strong>（Call 76.4% / P/C 0.31）、总成交 <strong>6.25万</strong>（P/C 0.27）
       </div>
     </div>
     <div class="header-kpis">
       <div class="kpi-box kpi-dark">
         <div class="kpi-lbl">BMNR 现价 / 市值</div>
         <div class="kpi-val-row">
-          <span class="kpi-big" style="color:#34d399">$12.81</span>
-          <span class="kpi-tag-g">+2.5%</span>
+          <span class="kpi-big" style="color:#34d399">$12.73</span>
+          <span class="kpi-tag-g">+0.00%</span>
         </div>
-        <div class="kpi-sub">1W +17.8% · 市值 $8.02B</div>
+        <div class="kpi-sub">+0.000 · 市值 $7.84B</div>
       </div>
       <div class="kpi-box kpi-teal">
-        <div class="kpi-lbl">mNAV / NAV 折溢价</div>
+        <div class="kpi-lbl">实时 mNAV / 折溢价</div>
         <div class="kpi-val-row">
-          <span class="kpi-big" style="color:#0f766e">0.826</span>
-          <span class="kpi-tag-r">-17.38%</span>
+          <span class="kpi-big" style="color:#0f766e">0.801×</span>
+          <span class="kpi-tag-r">-19.9%</span>
         </div>
-        <div class="kpi-sub">NAV $15.51 · ETH $1,520</div>
+        <div class="kpi-sub">NAV $15.90 · ETH $1,519</div>
       </div>
       <div class="kpi-box kpi-warm">
-        <div class="kpi-lbl">BMNR 30d IV/HV · ETH DVOL</div>
+        <div class="kpi-lbl">30d 隐含 / 历史波动率</div>
         <div class="kpi-val-row">
-          <span class="kpi-big" style="color:#92400e;font-size:22px">92.6% / 90.6%</span>
+          <span class="kpi-big" style="color:#92400e;font-size:22px">83.5% / 96.9%</span>
         </div>
-        <div class="kpi-sub">IV位 59.2% · DVOL 72.1</div>
+        <div class="kpi-sub">正Gamma 15/15 · 恐慌指数 9 (Extreme Fear)</div>
       </div>
     </div>
   </div>
 
+  <!-- FULL-WIDTH ETH TREASURY & mNAV STRIP -->
+  <div class="mnav-strip">
+    <div class="ms-cell">
+      <div class="ms-lbl">mNAV 折溢价标尺（EV/Crypto 0.82×）</div>
+      <div class="mnav-track">
+        <div style="position:absolute;left:40.2%;top:2px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:10px;font-weight:800;padding:1.5px 7px;border-radius:4px;font-family:Consolas,monospace;">0.801× (-19.9%)</div>
+        <div style="position:absolute;right:7px;top:3px;font-size:10px;font-weight:800;color:#991b1b;font-family:Consolas,monospace;">1.00× ($15.90)</div>
+      </div>
+      <div class="ms-sub">总 NAV $9.80B · 股本 616.2M · 每股含 0.0099 ETH</div>
+    </div>
+    <div class="ms-cell">
+      <div class="ms-lbl">ETH 国库与质押年化</div>
+      <div class="ms-val" style="color:#0f766e">6.12M ETH · $9.30B</div>
+      <div class="ms-sub">质押 5.23M ETH · 85% · 年化 $204.10M（每股 $0.33）</div>
+    </div>
+    <div class="ms-cell">
+      <div class="ms-lbl">现金与其他资产 (Moonshots)</div>
+      <div class="ms-val">Cash $211.00M · 其他 $285.00M</div>
+      <div class="ms-sub">Beast $180M · Eightco $54M · Additional $51M</div>
+    </div>
+    <div class="ms-cell">
+      <div class="ms-lbl">加密现货与弹性</div>
+      <div class="ms-val">ETH $1,519 · BTC $47,236</div>
+      <div class="ms-sub">1% ETH move ≈ $92.92M treasury.</div>
+    </div>
+    <div class="ms-cell">
+      <div class="ms-lbl">全链持仓日变动 (vs 首日基线)</div>
+      <div class="ms-val" style="color:#be123c">基线</div>
+      <div class="ms-sub">每日自动存档对比增量</div>
+    </div>
+  </div>
+
+  <!-- 4 DARK INSIGHT CARDS -->
   <div class="insights-grid">
     <div class="insight-card">
       <div class="insight-head">
-        <span class="insight-title t-green">01 · ETH 国库 611.6万枚与估值锚定</span>
-        <span class="ipill p-green">mNAV 0.826</span>
+        <span class="insight-title t-green">01 · 15/15 正 Gamma 体制锚定</span>
+        <span class="ipill p-green">0期负Gamma</span>
       </div>
       <div class="insight-body">
-        BitMine 持有 <strong>6,115,953 ETH</strong>（占全网 <strong>5.00%</strong>，市值 <strong>$9.30B</strong>），叠加 216 BTC、Beast $180M、Eightco $54M 与现金 $211M，总 <strong>NAV $9.71B（$15.51/股）</strong>，当前折溢价 <strong>-17.38%</strong>。
+        现价 <strong>$12.73</strong>，全链 15 个到期日中有 <strong>15 期处于正 Gamma</strong>。最近到期日 26/12/24 零 Gamma 为 <strong>$11.95</strong>，上方看涨墙 <strong>$13</strong>、下方看跌墙 <strong>$12</strong>、最大痛点 <strong>$12.00</strong>。
       </div>
     </div>
     <div class="insight-card">
       <div class="insight-head">
-        <span class="insight-title t-amber">02 · 波动率双结构：BMNR IV vs ETH DVOL</span>
-        <span class="ipill p-amber">IV位 59.2%</span>
+        <span class="insight-title t-amber">02 · ETH 国库深度折价 (-19.9%)</span>
+        <span class="ipill p-amber">mNAV 0.801×</span>
       </div>
       <div class="insight-body">
-        BMNR 30日隐含波动率 <strong>92.6%</strong> vs 历史波动率 <strong>90.6%</strong>（IV Rank 58.5 / 百分位 59.2%）；同期 <strong>ETH DVOL 72.1</strong>。最近到期日 ATM IV 达 <strong>132.36% / 172.17%</strong>（C / P），短端期权风险溢价显著高于中远端。
+        按 bmnrmnavtracker 实时口径，BitMine 净资产 <strong>$9.80B（$15.90/股）</strong>，当前股价折价 <strong>-19.9%</strong>，质押年化收益达 <strong>$204.10M</strong>；加密市场恐慌指数 <strong>9 (Extreme Fear)</strong>。
       </div>
     </div>
     <div class="insight-card">
       <div class="insight-head">
-        <span class="insight-title t-rose">03 · 隔夜持仓增量：Put +2.84万 vs Call +1.94万</span>
-        <span class="ipill p-rose">27/02/19 Put +1.19万</span>
+        <span class="insight-title t-rose">03 · 成交 P/C 0.27 与高 Put 异动监控</span>
+        <span class="ipill p-rose">3期 P/C≥1</span>
       </div>
       <div class="insight-body">
-        全链单日总持仓净变动 <strong>+4.78万 张</strong>（Call +1.94万 / Put +2.84万）。Put 端最大增仓落在 <strong>27/02/19 Put +1.19万</strong>，Call 端最大增仓落在 <strong>26/12/24 Call +5,951</strong>，反映多空大资金在近远月双向布局。
+        全链当日总成交 <strong>6.25万 张</strong>（Call 4.91万 / Put 1.35万，P/C <strong>0.27</strong>）；共 <strong>3 期</strong>出现 Put 成交反超 Call（P/C≥1），全链 30d IV <strong>83.5%</strong> vs HV <strong>96.9%</strong>。
       </div>
     </div>
     <div class="insight-card">
       <div class="insight-head">
-        <span class="insight-title t-sky">04 · 24H 权利金流与双核锁仓 58.7%</span>
-        <span class="ipill p-sky">RTH $317.72K</span>
+        <span class="insight-title t-sky">04 · 双核心持仓枢纽锁仓 59.1%</span>
+        <span class="ipill p-sky">Call OI 76.4%</span>
       </div>
       <div class="insight-body">
-        美股常规时段 1,230 笔成交合计权利金 <strong>$317.72K</strong>，Call 占 <strong>65.8% ($208.98K)</strong> vs Put 34.2% ($108.74K)。全链 161.96万 OI 高度聚焦 <strong>27/01/15 (57.9万)</strong> 与 <strong>28/01/21 (37.2万)</strong>，合计占比 <strong>58.7%</strong>。
+        全链 <strong>161.10万 张</strong>持仓高度集中于 <strong>27/01/15（58.10万，GEX轴 ±1117.1万）</strong>与 <strong>28/01/21（37.13万，GEX轴 ±529.9万）</strong>，两期合计锁仓 <strong>59.1%</strong>。
       </div>
     </div>
   </div>
 
-  <div class="dual-grid">
-    <div class="panel-card">
-      <div class="panel-head">
+  <!-- 2 FULL-WIDTH CHARTS -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-head">
         <div>
-          <div class="panel-title">ETH 国库资产净值 (mNAV 0.826) · 24H RTH 权利金流与隔夜 Top OI 增量</div>
-          <div class="panel-sub">bmnreth.com 自动直采基本面与期权资金流联动面板</div>
+          <div class="chart-title">全15到期日关键价位期限结构（看涨墙 · 最大痛点 · 零Gamma · 现价）</div>
+          <div class="chart-sub">基于 CBOE OPRA 全链 938 合约与富途口径 BS Gamma 模型实时计算</div>
         </div>
-        <span class="mini-pill mp-teal">BitMine IR SEC</span>
+        <span class="spot-badge">现价: $12.73</span>
       </div>
-
-      <div class="treasury-grid">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="sub-box">
-            <div class="sub-box-title">
-              <span>BitMine 净资产结构 ($9.71B NAV)</span>
-              <span class="mini-pill mp-teal">ETH占全网 5.00%</span>
-            </div>
-            <div class="nav-bar-wrap">
-              <div style="width:95.6%;background:#0d9488;"></div>
-              <div style="width:2.2%;background:#3b82f6;"></div>
-              <div style="width:1.8%;background:#f59e0b;"></div>
-              <div style="width:0.4%;background:#8b5cf6;"></div>
-            </div>
-            <div class="asset-kv">
-              <div class="akv-row"><span class="akv-k">ETH 持仓</span><span class="akv-v">611.6万 ($9.30B)</span></div>
-              <div class="akv-row"><span class="akv-k">现金及证券</span><span class="akv-v">$211.0M</span></div>
-              <div class="akv-row"><span class="akv-k">Beast 股权</span><span class="akv-v">$180.0M</span></div>
-              <div class="akv-row"><span class="akv-k">Eightco / BTC</span><span class="akv-v">$54M / 216 BTC</span></div>
-            </div>
-            <div>
-              <div class="mnav-track">
-                <div style="position:absolute;left:45.2%;top:3px;transform:translateX(-50%);background:#0f172a;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;">现价 $12.81 (0.826x)</div>
-                <div style="position:absolute;right:8px;top:3px;font-size:10px;font-weight:800;color:#991b1b;font-family:Consolas,monospace;">1.00x NAV ($15.51)</div>
-              </div>
-              <div class="mnav-labels"><span>0.60x 深度折价</span><span>当前 -17.38%</span><span>1.10x 溢价</span></div>
-            </div>
-          </div>
-
-          <div class="sub-box">
-            <div class="sub-box-title">
-              <span>24H RTH 权利金流（1,230笔 · $317.72K）</span>
-              <span class="mini-pill mp-blue">Call 65.8%</span>
-            </div>
-            <div class="flow-bar">
-              <div style="width:65.8%;background:#10b981;"></div>
-              <div style="width:34.2%;background:#f43f5e;"></div>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:11.2px;font-family:Consolas,monospace;color:#475569;">
-              <span><strong style="color:#059669">Call $208.98K</strong> (65.8%)</span>
-              <span><strong style="color:#e11d48">Put $108.74K</strong> (34.2%)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="sub-box" style="justify-content:space-between;">
-          <div class="sub-box-title">
-            <span>Top 5 单日持仓变动 (OI Chg)</span>
-            <span class="mini-pill mp-rose">全链 +4.78万</span>
-          </div>
-          <div class="chg-list"><div class="chg-row"><div><span class="chg-name">19 Feb 27 Put $10</span> <span class="chg-delta">OI 16k</span></div><span class="chg-num-p">+11k</span></div>
-<div class="chg-row"><div><span class="chg-name">17 Jun 27 Put $8</span> <span class="chg-delta">OI 5.5k</span></div><span class="chg-num-p">+4.8k</span></div>
-<div class="chg-row"><div><span class="chg-name">17 Sep 27 Put $10</span> <span class="chg-delta">OI 6.0k</span></div><span class="chg-num-p">+2.7k</span></div>
-<div class="chg-row"><div><span class="chg-name">24 Dec 26 Call $14</span> <span class="chg-delta">OI 6.4k</span></div><span class="chg-num-c">+2.6k</span></div>
-<div class="chg-row"><div><span class="chg-name">15 Jan 27 Call $20</span> <span class="chg-delta">OI 29k</span></div><span class="chg-num-c">+2.5k</span></div></div>
-          <div style="border-top:1px dashed #cbd5e1;padding-top:7px;font-size:11.2px;color:#475569;line-height:1.5;">
-            <strong style="color:#0f172a;">全链 Top 3 存量合约：</strong><br/>27/01/15 $25C (<strong>47.9k</strong>) · 28/01/21 $95C (<strong>47.5k</strong>) · 27/01/15 $35C (<strong>46.3k</strong>)
-          </div>
-        </div>
+      <div class="chart-legend">
+        <span class="lg-item"><span class="lg-swatch" style="background:#10b981;"></span>看涨墙 ($)</span>
+        <span class="lg-item"><span class="lg-swatch" style="background:#2563eb;"></span>最大痛点 ($)</span>
+        <span class="lg-item"><span class="lg-swatch" style="background:#f97316;"></span>零Gamma ($)</span>
+        <span class="lg-item"><span class="lg-dash"></span>当前现价 ($12.73)</span>
       </div>
+      <svg viewBox="0 0 852 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
+<line x1="52" y1="204.0" x2="828" y2="204.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="42" y="208.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">$0</text>
+<line x1="52" y1="163.1" x2="828" y2="163.1" stroke="#e9eef5" stroke-width="1"/>
+<text x="42" y="167.1" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">$10</text>
+<line x1="52" y1="122.2" x2="828" y2="122.2" stroke="#e9eef5" stroke-width="1"/>
+<text x="42" y="126.2" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">$20</text>
+<line x1="52" y1="81.3" x2="828" y2="81.3" stroke="#e9eef5" stroke-width="1"/>
+<text x="42" y="85.3" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">$30</text>
+<line x1="52" y1="40.4" x2="828" y2="40.4" stroke="#e9eef5" stroke-width="1"/>
+<text x="42" y="44.4" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">$40</text>
+<line x1="52.0" y1="24" x2="52.0" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="107.4" y1="24" x2="107.4" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="162.9" y1="24" x2="162.9" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="218.3" y1="24" x2="218.3" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="273.7" y1="24" x2="273.7" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="329.1" y1="24" x2="329.1" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="384.6" y1="24" x2="384.6" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="440.0" y1="24" x2="440.0" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="495.4" y1="24" x2="495.4" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="550.9" y1="24" x2="550.9" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="606.3" y1="24" x2="606.3" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="661.7" y1="24" x2="661.7" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="717.1" y1="24" x2="717.1" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="772.6" y1="24" x2="772.6" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="828.0" y1="24" x2="828.0" y2="204" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="52" y1="151.9" x2="828" y2="151.9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
+<rect x="750" y="133.9" width="76" height="16" rx="4" fill="#f1f5f9"/>
+<text x="788" y="145.4" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Consolas,monospace">现价 $12.73</text>
+<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="52.0,150.8 107.4,150.8 162.9,134.5 218.3,142.6 273.7,146.7 329.1,150.8 384.6,122.2 440.0,122.2 495.4,101.7 550.9,122.2 606.3,126.3 661.7,101.7 717.1,122.2 772.6,40.4 828.0,40.4"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="52.0,154.9 107.4,154.9 162.9,154.9 218.3,138.5 273.7,154.9 329.1,159.0 384.6,142.6 440.0,138.5 495.4,134.5 550.9,142.6 606.3,142.6 661.7,142.6 717.1,122.2 772.6,101.7 828.0,142.6"/>
+<polyline fill="none" stroke="#f97316" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="52.0,155.1 107.4,158.3 162.9,160.3 218.3,154.7 273.7,168.7 329.1,175.0 384.6,156.8 440.0,167.5 495.4,159.3 550.9,178.5 606.3,180.2 661.7,161.6 717.1,197.0 772.6,176.1 828.0,201.1"/>
+<circle cx="52.0" cy="150.8" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="52.0" y="142.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$13</text>
+<circle cx="52.0" cy="154.9" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="52.0" cy="155.1" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(52.0,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
+<circle cx="107.4" cy="150.8" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="107.4" cy="154.9" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="107.4" cy="158.3" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(107.4,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
+<circle cx="162.9" cy="134.5" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="162.9" cy="154.9" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="162.9" cy="160.3" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(162.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
+<circle cx="218.3" cy="142.6" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="218.3" y="134.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$15</text>
+<circle cx="218.3" cy="138.5" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="218.3" cy="154.7" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(218.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
+<circle cx="273.7" cy="146.7" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="273.7" cy="154.9" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="273.7" cy="168.7" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(273.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
+<circle cx="329.1" cy="150.8" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="329.1" cy="159.0" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="329.1" cy="175.0" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(329.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
+<circle cx="384.6" cy="122.2" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="384.6" y="114.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$20</text>
+<circle cx="384.6" cy="142.6" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="384.6" cy="156.8" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(384.6,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
+<circle cx="440.0" cy="122.2" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="440.0" cy="138.5" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="440.0" cy="167.5" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(440.0,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
+<circle cx="495.4" cy="101.7" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="495.4" cy="134.5" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="495.4" cy="159.3" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(495.4,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
+<circle cx="550.9" cy="122.2" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="550.9" y="114.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$20</text>
+<circle cx="550.9" cy="142.6" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="550.9" cy="178.5" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(550.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
+<circle cx="606.3" cy="126.3" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="606.3" cy="142.6" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="606.3" cy="180.2" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(606.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
+<circle cx="661.7" cy="101.7" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="661.7" cy="142.6" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="661.7" cy="161.6" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(661.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
+<circle cx="717.1" cy="122.2" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="717.1" y="114.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$20</text>
+<circle cx="717.1" cy="122.2" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="717.1" cy="197.0" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(717.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
+<circle cx="772.6" cy="40.4" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<circle cx="772.6" cy="101.7" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="772.6" cy="176.1" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(772.6,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
+<circle cx="828.0" cy="40.4" r="4" fill="#10b981" stroke="#fff" stroke-width="1.4"/>
+<text x="828.0" y="32.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669" font-family="Consolas,monospace">$40</text>
+<circle cx="828.0" cy="142.6" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.4"/>
+<circle cx="828.0" cy="201.1" r="3.6" fill="#f97316" stroke="#fff" stroke-width="1.4"/>
+<text transform="translate(828.0,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
+</svg>
     </div>
 
-    <div class="panel-card">
-      <div class="panel-head">
+    <div class="chart-card">
+      <div class="chart-head">
         <div>
-          <div class="panel-title">全15到期日 Call vs Put 期限分布（持仓 OI / 单日增量 / 24H 成交）</div>
-          <div class="panel-sub" id="barSubText">全15期合计持仓 161.96万（Call 121.05万 / Put 40.90万 · P/C 0.34），前两大主力锁仓 58.7%</div>
+          <div class="chart-title">全15到期日 Call vs Put 期限分布（持仓 OI / 当日成交 Vol）</div>
+          <div class="chart-sub" id="barSubText">全15期合计持仓 161.10万（Call 123.01万 / Put 38.10万 · P/C 0.31）</div>
         </div>
         <div class="toggle-group">
-          <button class="toggle-btn active" id="btnOI" onclick="switchMode('oi')">持仓量 OI</button>
-          <button class="toggle-btn" id="btnChg" onclick="switchMode('chg')">日增量 Chg</button>
-          <button class="toggle-btn" id="btnVol" onclick="switchMode('vol')">24H成交 Vol</button>
+          <button class="toggle-btn active" id="btnOI" onclick="switchBar('oi')">持仓量 (OI)</button>
+          <button class="toggle-btn" id="btnVol" onclick="switchBar('vol')">当日成交 (Vol)</button>
         </div>
       </div>
       <div class="chart-legend" id="barLegend">
@@ -329,770 +388,458 @@
       <div id="chartOI"><svg viewBox="0 0 852 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
 <line x1="58" y1="204.0" x2="834" y2="204.0" stroke="#e9eef5" stroke-width="1"/>
 <text x="50" y="208.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0</text>
-<line x1="58" y1="159.6" x2="834" y2="159.6" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="163.6" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">16.2万</text>
-<line x1="58" y1="115.0" x2="834" y2="115.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="119.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">32.5万</text>
-<line x1="58" y1="70.4" x2="834" y2="70.4" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="74.4" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">48.8万</text>
-<line x1="58" y1="26.0" x2="834" y2="26.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="30.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">65万</text>
-<rect x="69.4" y="192.1" width="29.0" height="11.9" rx="2" fill="#10b981"/>
-<rect x="69.4" y="177.3" width="29.0" height="14.8" rx="2" fill="#f43f5e"/>
-<text x="83.9" y="172.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">9.8万</text>
-<text transform="translate(83.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
-<rect x="121.1" y="197.8" width="29.0" height="6.2" rx="2" fill="#10b981"/>
-<rect x="121.1" y="194.2" width="29.0" height="3.6" rx="2" fill="#f43f5e"/>
-<text transform="translate(135.6,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
-<rect x="172.8" y="202.8" width="29.0" height="1.2" rx="2" fill="#10b981"/>
-<rect x="172.8" y="202.2" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
-<text transform="translate(187.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
-<rect x="224.6" y="68.8" width="29.0" height="135.2" rx="2" fill="#10b981"/>
-<rect x="224.6" y="45.5" width="29.0" height="23.2" rx="2" fill="#f43f5e"/>
-<text x="239.1" y="40.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">57.9万</text>
-<text transform="translate(239.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
+<line x1="58" y1="159.0" x2="834" y2="159.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="163.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">17.5万</text>
+<line x1="58" y1="114.0" x2="834" y2="114.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="118.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">35万</text>
+<line x1="58" y1="69.0" x2="834" y2="69.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="73.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">52.5万</text>
+<line x1="58" y1="24.0" x2="834" y2="24.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="28.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">70万</text>
+<rect x="69.4" y="191.1" width="29.0" height="12.9" rx="2" fill="#10b981"/>
+<rect x="69.4" y="184.3" width="29.0" height="6.9" rx="2" fill="#f43f5e"/>
+<text x="83.9" y="179.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">7.7万</text>
+<text transform="translate(83.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
+<rect x="121.1" y="197.5" width="29.0" height="6.5" rx="2" fill="#10b981"/>
+<rect x="121.1" y="194.7" width="29.0" height="2.8" rx="2" fill="#f43f5e"/>
+<text transform="translate(135.6,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
+<rect x="172.8" y="202.2" width="29.0" height="1.8" rx="2" fill="#10b981"/>
+<rect x="172.8" y="201.6" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
+<text transform="translate(187.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
+<rect x="224.6" y="76.3" width="29.0" height="127.7" rx="2" fill="#10b981"/>
+<rect x="224.6" y="54.6" width="29.0" height="21.7" rx="2" fill="#f43f5e"/>
+<text x="239.1" y="49.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">58.1万</text>
+<text transform="translate(239.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
 <rect x="276.3" y="202.7" width="29.0" height="1.3" rx="2" fill="#10b981"/>
-<rect x="276.3" y="202.1" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
-<text transform="translate(290.8,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
-<rect x="328.0" y="203.5" width="29.0" height="0.5" rx="2" fill="#10b981"/>
-<text transform="translate(342.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
-<rect x="379.8" y="179.7" width="29.0" height="24.3" rx="2" fill="#10b981"/>
-<rect x="379.8" y="168.8" width="29.0" height="10.9" rx="2" fill="#f43f5e"/>
-<text x="394.3" y="163.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">12.9万</text>
-<text transform="translate(394.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
-<rect x="431.5" y="180.6" width="29.0" height="23.4" rx="2" fill="#10b981"/>
-<rect x="431.5" y="173.7" width="29.0" height="7.0" rx="2" fill="#f43f5e"/>
-<text x="446.0" y="168.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">11.1万</text>
-<text transform="translate(446.0,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
-<rect x="483.2" y="199.0" width="29.0" height="5.0" rx="2" fill="#10b981"/>
-<rect x="483.2" y="195.3" width="29.0" height="3.7" rx="2" fill="#f43f5e"/>
-<text transform="translate(497.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
-<rect x="535.0" y="190.5" width="29.0" height="13.5" rx="2" fill="#10b981"/>
-<rect x="535.0" y="184.3" width="29.0" height="6.2" rx="2" fill="#f43f5e"/>
-<text x="549.5" y="179.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">7.2万</text>
-<text transform="translate(549.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
-<text transform="translate(601.2,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
-<rect x="638.4" y="200.1" width="29.0" height="3.9" rx="2" fill="#10b981"/>
-<rect x="638.4" y="197.1" width="29.0" height="3.0" rx="2" fill="#f43f5e"/>
-<text transform="translate(652.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
-<rect x="690.2" y="125.3" width="29.0" height="78.7" rx="2" fill="#10b981"/>
-<rect x="690.2" y="102.0" width="29.0" height="23.3" rx="2" fill="#f43f5e"/>
-<text x="704.7" y="97.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">37.2万</text>
-<text transform="translate(704.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
-<rect x="741.9" y="187.9" width="29.0" height="16.1" rx="2" fill="#10b981"/>
-<rect x="741.9" y="175.8" width="29.0" height="12.0" rx="2" fill="#f43f5e"/>
-<text x="756.4" y="170.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">10.3万</text>
-<text transform="translate(756.4,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
-<rect x="793.6" y="193.9" width="29.0" height="10.1" rx="2" fill="#10b981"/>
-<rect x="793.6" y="190.9" width="29.0" height="2.9" rx="2" fill="#f43f5e"/>
-<text transform="translate(808.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
-</svg></div>
-      <div id="chartChg" style="display:none;"><svg viewBox="0 0 852 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
-<line x1="58" y1="204.0" x2="834" y2="204.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="208.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0</text>
-<line x1="58" y1="159.5" x2="834" y2="159.5" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="163.5" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">+4k</text>
-<line x1="58" y1="115.0" x2="834" y2="115.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="119.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">+8k</text>
-<line x1="58" y1="70.5" x2="834" y2="70.5" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="74.5" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">+12k</text>
-<line x1="58" y1="26.0" x2="834" y2="26.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="30.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">+16k</text>
-<rect x="69.4" y="137.8" width="29.0" height="66.2" rx="2" fill="#10b981"/>
-<rect x="69.4" y="113.0" width="29.0" height="24.8" rx="2" fill="#f43f5e"/>
-<text x="83.9" y="108.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+8.2k</text>
-<text transform="translate(83.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
-<rect x="121.1" y="154.3" width="29.0" height="49.7" rx="2" fill="#10b981"/>
-<rect x="121.1" y="147.9" width="29.0" height="6.4" rx="2" fill="#f43f5e"/>
-<text x="135.6" y="142.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+5.0k</text>
-<text transform="translate(135.6,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
-<rect x="172.8" y="202.5" width="29.0" height="1.5" rx="2" fill="#10b981"/>
-<rect x="172.8" y="194.2" width="29.0" height="8.3" rx="2" fill="#f43f5e"/>
-<text transform="translate(187.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
-<rect x="224.6" y="189.6" width="29.0" height="14.4" rx="2" fill="#10b981"/>
-<rect x="224.6" y="180.8" width="29.0" height="8.8" rx="2" fill="#f43f5e"/>
-<text transform="translate(239.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
-<rect x="276.3" y="202.9" width="29.0" height="1.1" rx="2" fill="#10b981"/>
-<rect x="276.3" y="201.9" width="29.0" height="1.0" rx="2" fill="#f43f5e"/>
-<text transform="translate(290.8,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
-<rect x="328.0" y="200.7" width="29.0" height="3.3" rx="2" fill="#10b981"/>
-<rect x="328.0" y="200.1" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
-<text transform="translate(342.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
-<rect x="379.8" y="181.3" width="29.0" height="22.7" rx="2" fill="#10b981"/>
-<rect x="379.8" y="49.0" width="29.0" height="132.3" rx="2" fill="#f43f5e"/>
-<text x="394.3" y="44.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+13.9k</text>
-<text transform="translate(394.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
-<rect x="431.5" y="199.0" width="29.0" height="5.0" rx="2" fill="#10b981"/>
-<rect x="431.5" y="176.0" width="29.0" height="23.0" rx="2" fill="#f43f5e"/>
-<text x="446.0" y="171.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+2.5k</text>
-<text transform="translate(446.0,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
-<rect x="483.2" y="203.0" width="29.0" height="1.0" rx="2" fill="#10b981"/>
-<rect x="483.2" y="201.6" width="29.0" height="1.4" rx="2" fill="#f43f5e"/>
-<text transform="translate(497.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
-<rect x="535.0" y="184.4" width="29.0" height="19.6" rx="2" fill="#10b981"/>
-<rect x="535.0" y="130.3" width="29.0" height="54.1" rx="2" fill="#f43f5e"/>
-<text x="549.5" y="125.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+6.6k</text>
-<text transform="translate(549.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
-<text transform="translate(601.2,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
-<rect x="638.4" y="198.9" width="29.0" height="5.1" rx="2" fill="#10b981"/>
-<rect x="638.4" y="165.2" width="29.0" height="33.8" rx="2" fill="#f43f5e"/>
-<text x="652.9" y="160.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+3.5k</text>
-<text transform="translate(652.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
-<rect x="690.2" y="187.9" width="29.0" height="16.1" rx="2" fill="#10b981"/>
-<rect x="690.2" y="166.8" width="29.0" height="21.1" rx="2" fill="#f43f5e"/>
-<text x="704.7" y="161.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c" font-family="Consolas,monospace">+3.3k</text>
-<text transform="translate(704.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
-<rect x="741.9" y="202.0" width="29.0" height="2.0" rx="2" fill="#10b981"/>
-<rect x="741.9" y="199.8" width="29.0" height="2.2" rx="2" fill="#f43f5e"/>
-<text transform="translate(756.4,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
-<rect x="793.6" y="196.4" width="29.0" height="7.6" rx="2" fill="#10b981"/>
-<text transform="translate(808.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
+<rect x="276.3" y="202.2" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
+<text transform="translate(290.8,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
+<rect x="328.0" y="203.3" width="29.0" height="0.7" rx="2" fill="#10b981"/>
+<text transform="translate(342.5,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
+<rect x="379.8" y="180.8" width="29.0" height="23.2" rx="2" fill="#10b981"/>
+<rect x="379.8" y="170.6" width="29.0" height="10.2" rx="2" fill="#f43f5e"/>
+<text x="394.3" y="165.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">13.0万</text>
+<text transform="translate(394.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
+<rect x="431.5" y="182.1" width="29.0" height="21.9" rx="2" fill="#10b981"/>
+<rect x="431.5" y="175.5" width="29.0" height="6.5" rx="2" fill="#f43f5e"/>
+<text x="446.0" y="170.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">11.1万</text>
+<text transform="translate(446.0,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
+<rect x="483.2" y="199.3" width="29.0" height="4.7" rx="2" fill="#10b981"/>
+<rect x="483.2" y="195.8" width="29.0" height="3.5" rx="2" fill="#f43f5e"/>
+<text transform="translate(497.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
+<rect x="535.0" y="190.7" width="29.0" height="13.3" rx="2" fill="#10b981"/>
+<rect x="535.0" y="184.9" width="29.0" height="5.8" rx="2" fill="#f43f5e"/>
+<text x="549.5" y="179.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">7.4万</text>
+<text transform="translate(549.5,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
+<text transform="translate(601.2,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
+<rect x="638.4" y="200.3" width="29.0" height="3.7" rx="2" fill="#10b981"/>
+<rect x="638.4" y="197.3" width="29.0" height="3.0" rx="2" fill="#f43f5e"/>
+<text transform="translate(652.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
+<rect x="690.2" y="130.0" width="29.0" height="74.0" rx="2" fill="#10b981"/>
+<rect x="690.2" y="108.5" width="29.0" height="21.5" rx="2" fill="#f43f5e"/>
+<text x="704.7" y="103.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">37.1万</text>
+<text transform="translate(704.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
+<rect x="741.9" y="188.8" width="29.0" height="15.2" rx="2" fill="#10b981"/>
+<rect x="741.9" y="177.5" width="29.0" height="11.3" rx="2" fill="#f43f5e"/>
+<text x="756.4" y="172.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">10.3万</text>
+<text transform="translate(756.4,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
+<rect x="793.6" y="194.4" width="29.0" height="9.6" rx="2" fill="#10b981"/>
+<rect x="793.6" y="191.2" width="29.0" height="3.2" rx="2" fill="#f43f5e"/>
+<text transform="translate(808.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
 </svg></div>
       <div id="chartVol" style="display:none;"><svg viewBox="0 0 852 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
 <line x1="58" y1="204.0" x2="834" y2="204.0" stroke="#e9eef5" stroke-width="1"/>
 <text x="50" y="208.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0</text>
-<line x1="58" y1="159.2" x2="834" y2="159.2" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="163.2" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0.88万</text>
-<line x1="58" y1="115.0" x2="834" y2="115.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="119.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">1.75万</text>
-<line x1="58" y1="70.8" x2="834" y2="70.8" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="74.8" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">2.62万</text>
-<line x1="58" y1="26.0" x2="834" y2="26.0" stroke="#e9eef5" stroke-width="1"/>
-<text x="50" y="30.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">3.5万</text>
-<rect x="69.4" y="125.0" width="29.0" height="79.0" rx="2" fill="#10b981"/>
-<rect x="69.4" y="51.1" width="29.0" height="73.8" rx="2" fill="#f43f5e"/>
-<text x="83.9" y="46.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">3.01万</text>
-<text transform="translate(83.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
-<rect x="121.1" y="167.9" width="29.0" height="36.1" rx="2" fill="#10b981"/>
-<rect x="121.1" y="117.2" width="29.0" height="50.7" rx="2" fill="#f43f5e"/>
-<text x="135.6" y="112.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">1.71万</text>
-<text transform="translate(135.6,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
-<rect x="172.8" y="187.9" width="29.0" height="16.1" rx="2" fill="#10b981"/>
-<rect x="172.8" y="186.4" width="29.0" height="1.4" rx="2" fill="#f43f5e"/>
-<text transform="translate(187.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
-<rect x="224.6" y="149.2" width="29.0" height="54.8" rx="2" fill="#10b981"/>
-<rect x="224.6" y="138.1" width="29.0" height="11.1" rx="2" fill="#f43f5e"/>
-<text x="239.1" y="133.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">1.30万</text>
-<text transform="translate(239.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
-<rect x="276.3" y="201.9" width="29.0" height="2.1" rx="2" fill="#10b981"/>
-<rect x="276.3" y="201.2" width="29.0" height="0.7" rx="2" fill="#f43f5e"/>
-<text transform="translate(290.8,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
-<rect x="328.0" y="198.1" width="29.0" height="5.9" rx="2" fill="#10b981"/>
-<rect x="328.0" y="196.0" width="29.0" height="2.0" rx="2" fill="#f43f5e"/>
-<text transform="translate(342.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
-<rect x="379.8" y="181.9" width="29.0" height="22.1" rx="2" fill="#10b981"/>
-<rect x="379.8" y="174.2" width="29.0" height="7.7" rx="2" fill="#f43f5e"/>
-<text x="394.3" y="169.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.59万</text>
-<text transform="translate(394.3,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
-<rect x="431.5" y="187.8" width="29.0" height="16.2" rx="2" fill="#10b981"/>
-<rect x="431.5" y="184.6" width="29.0" height="3.3" rx="2" fill="#f43f5e"/>
-<text transform="translate(446.0,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
-<rect x="483.2" y="197.3" width="29.0" height="6.7" rx="2" fill="#10b981"/>
-<rect x="483.2" y="193.5" width="29.0" height="3.8" rx="2" fill="#f43f5e"/>
-<text transform="translate(497.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
-<rect x="535.0" y="185.8" width="29.0" height="18.2" rx="2" fill="#10b981"/>
-<rect x="535.0" y="179.8" width="29.0" height="6.0" rx="2" fill="#f43f5e"/>
-<text x="549.5" y="174.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.48万</text>
-<text transform="translate(549.5,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
-<rect x="586.7" y="203.7" width="29.0" height="0.3" rx="2" fill="#10b981"/>
-<rect x="586.7" y="203.3" width="29.0" height="0.4" rx="2" fill="#f43f5e"/>
-<text transform="translate(601.2,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
-<rect x="638.4" y="199.9" width="29.0" height="4.1" rx="2" fill="#10b981"/>
-<rect x="638.4" y="190.2" width="29.0" height="9.7" rx="2" fill="#f43f5e"/>
-<text transform="translate(652.9,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
-<rect x="690.2" y="192.9" width="29.0" height="11.1" rx="2" fill="#10b981"/>
-<rect x="690.2" y="189.7" width="29.0" height="3.2" rx="2" fill="#f43f5e"/>
-<text transform="translate(704.7,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
-<rect x="741.9" y="202.9" width="29.0" height="1.1" rx="2" fill="#10b981"/>
-<rect x="741.9" y="202.3" width="29.0" height="0.6" rx="2" fill="#f43f5e"/>
-<text transform="translate(756.4,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
-<rect x="793.6" y="199.0" width="29.0" height="5.0" rx="2" fill="#10b981"/>
-<rect x="793.6" y="186.8" width="29.0" height="12.2" rx="2" fill="#f43f5e"/>
-<text transform="translate(808.1,218) rotate(-38)" text-anchor="end" font-size="10.5" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
+<line x1="58" y1="159.5" x2="834" y2="159.5" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="163.5" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0.47万</text>
+<line x1="58" y1="114.0" x2="834" y2="114.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="118.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">0.95万</text>
+<line x1="58" y1="69.5" x2="834" y2="69.5" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="73.5" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">1.42万</text>
+<line x1="58" y1="24.0" x2="834" y2="24.0" stroke="#e9eef5" stroke-width="1"/>
+<text x="50" y="28.0" text-anchor="end" font-size="11" fill="#64748b" font-family="Consolas,monospace">1.9万</text>
+<rect x="69.4" y="81.4" width="29.0" height="122.6" rx="2" fill="#10b981"/>
+<rect x="69.4" y="51.7" width="29.0" height="29.7" rx="2" fill="#f43f5e"/>
+<text x="83.9" y="46.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">1.61万</text>
+<text transform="translate(83.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/24</text>
+<rect x="121.1" y="145.4" width="29.0" height="58.6" rx="2" fill="#10b981"/>
+<rect x="121.1" y="126.7" width="29.0" height="18.7" rx="2" fill="#f43f5e"/>
+<text x="135.6" y="121.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.82万</text>
+<text transform="translate(135.6,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">26/12/31</text>
+<rect x="172.8" y="174.4" width="29.0" height="29.6" rx="2" fill="#10b981"/>
+<rect x="172.8" y="171.7" width="29.0" height="2.7" rx="2" fill="#f43f5e"/>
+<text x="187.3" y="166.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.34万</text>
+<text transform="translate(187.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/08</text>
+<rect x="224.6" y="104.7" width="29.0" height="99.3" rx="2" fill="#10b981"/>
+<rect x="224.6" y="87.6" width="29.0" height="17.1" rx="2" fill="#f43f5e"/>
+<text x="239.1" y="82.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">1.23万</text>
+<text transform="translate(239.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/15</text>
+<rect x="276.3" y="202.5" width="29.0" height="1.5" rx="2" fill="#10b981"/>
+<rect x="276.3" y="201.5" width="29.0" height="1.0" rx="2" fill="#f43f5e"/>
+<text transform="translate(290.8,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/22</text>
+<rect x="328.0" y="193.0" width="29.0" height="11.0" rx="2" fill="#10b981"/>
+<rect x="328.0" y="189.3" width="29.0" height="3.8" rx="2" fill="#f43f5e"/>
+<text transform="translate(342.5,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/01/29</text>
+<rect x="379.8" y="167.2" width="29.0" height="36.8" rx="2" fill="#10b981"/>
+<rect x="379.8" y="153.6" width="29.0" height="13.5" rx="2" fill="#f43f5e"/>
+<text x="394.3" y="148.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.53万</text>
+<text transform="translate(394.3,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/02/19</text>
+<rect x="431.5" y="176.2" width="29.0" height="27.8" rx="2" fill="#10b981"/>
+<rect x="431.5" y="171.6" width="29.0" height="4.7" rx="2" fill="#f43f5e"/>
+<text x="446.0" y="166.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.34万</text>
+<text transform="translate(446.0,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/03/19</text>
+<rect x="483.2" y="192.1" width="29.0" height="11.9" rx="2" fill="#10b981"/>
+<rect x="483.2" y="190.9" width="29.0" height="1.3" rx="2" fill="#f43f5e"/>
+<text transform="translate(497.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/05/21</text>
+<rect x="535.0" y="171.9" width="29.0" height="32.1" rx="2" fill="#10b981"/>
+<rect x="535.0" y="169.7" width="29.0" height="2.3" rx="2" fill="#f43f5e"/>
+<text x="549.5" y="164.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.36万</text>
+<text transform="translate(549.5,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/06/17</text>
+<rect x="586.7" y="203.3" width="29.0" height="0.7" rx="2" fill="#f43f5e"/>
+<text transform="translate(601.2,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/08/20</text>
+<rect x="638.4" y="201.7" width="29.0" height="2.3" rx="2" fill="#10b981"/>
+<rect x="638.4" y="192.4" width="29.0" height="9.3" rx="2" fill="#f43f5e"/>
+<text transform="translate(652.9,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">27/09/17</text>
+<rect x="690.2" y="183.5" width="29.0" height="20.5" rx="2" fill="#10b981"/>
+<rect x="690.2" y="178.3" width="29.0" height="5.2" rx="2" fill="#f43f5e"/>
+<text x="704.7" y="173.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.27万</text>
+<text transform="translate(704.7,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/01/21</text>
+<rect x="741.9" y="202.5" width="29.0" height="1.5" rx="2" fill="#10b981"/>
+<text transform="translate(756.4,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">28/06/16</text>
+<rect x="793.6" y="194.7" width="29.0" height="9.3" rx="2" fill="#10b981"/>
+<rect x="793.6" y="176.9" width="29.0" height="17.8" rx="2" fill="#f43f5e"/>
+<text x="808.1" y="171.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" font-family="Consolas,monospace">0.29万</text>
+<text transform="translate(808.1,218) rotate(-38)" text-anchor="end" font-size="10.2" fill="#475569" font-family="Consolas,monospace">29/01/19</text>
 </svg></div>
     </div>
   </div>
 
+  <!-- MASTER ALL-EXPIRIES TABLE -->
   <div class="table-card">
     <div class="table-head">
       <div>
-        <div class="table-title">BMNR 全15到期日期权全维度对照大表（bmnreth.com 实盘 ATM IV · 墙位 · 最大痛点/ETH等效 · 成交 · 持仓与日增量）</div>
-        <div class="table-sub">蓝底为前两大主力仓位，浅红底为 Put 显著放量或单日大额增仓期</div>
+        <div class="table-title">BMNR 全15到期日期权全景对照大表（Gamma 体制 · 墙位/痛点/ETH等效 · 成交 · 持仓与日增量）</div>
+        <div class="table-sub">蓝底为前两大主力仓位，浅红底为高 Put 成交异动期（P/C≥1）· 100% 全行权价无截断</div>
       </div>
       <div class="tbadges">
-        <span class="sp-green">总OI: 161.96万 (+4.78万)</span>
-        <span class="sp-rose">高Put成交 (P/C≥1): 4期</span>
-        <span class="sp-slate">ETH等效: 102.4 Shares / ETH</span>
+        <span class="sp-green">正Gamma: 15/15</span>
+        <span class="sp-rose">高Put成交 (P/C≥1): 3期</span>
+        <span class="sp-slate">全链合约: 938张</span>
       </div>
     </div>
     <table class="master-tbl">
       <thead>
         <tr>
-          <th>到期日 (TTE)</th>
-          <th>ATM IV (C / P)</th>
-          <th>最大持仓墙 (C / P)</th>
+          <th>到期日 (DTE)</th>
+          <th>Gamma 体制</th>
+          <th>零Gamma / 现价</th>
+          <th>看涨墙 / 看跌墙</th>
           <th>最大痛点 / ETH等效</th>
-          <th>24H 成交 (C / P / P/C)</th>
+          <th>总GEX轴 / 痛点额</th>
+          <th>当日成交 (C / P / P/C)</th>
           <th>总持仓 OI (C / P / P/C)</th>
-          <th>单日持仓变动 OI Chg</th>
-          <th>核心主力合约（Top OI / 日异动）</th>
+          <th>持仓 价内/价外</th>
+          <th>日增量 OI Chg</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2026/12/24(W)</span> <span class="dte-txt">1d 14h</span></div>
-            <div class="exp-tag">Call加仓 +5,951</div>
+            <div class="exp-top"><span class="exp-date">2026/12/24(W)</span> <span class="dte-txt">1天</span></div>
+            <div class="exp-tag">近端博弈 · ATM IV 106%</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">132.36% <span style="color:#cbd5e1">/</span> 172.17%</div>
-            <div class="val-sub">$13C $0.28 · $13P $0.50</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $13.5 <small>7.6k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $12 <small>8.9k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$13.50</div>
-            <div class="val-sub">≈ $1,602 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">3.01万</div>
-            <div class="val-sub">C 1.55万 / P 1.45万 · <span class="pc-mid">0.93</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">9.75万</div>
-            <div class="val-sub">C 4.33万 / P 5.42万 · <span class="pc-hot">1.25</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-pos">+8,179</span></div>
-            <div class="val-sub">C +5,951 / P <span class="pc-hot">+2,228</span></div>
-          </td>
-          <td class="note-col">C:$13.5(7.6k (+2,100)) · P:$12(8.9k (+1,100))</td>
-        </tr>
-
-        <tr class="row-alert">
-          <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2026/12/31(W)</span> <span class="dte-txt">8d 14h</span></div>
-            <div class="exp-tag">Call加仓 +4,471</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main">83.43% <span style="color:#cbd5e1">/</span> 93.45%</div>
-            <div class="val-sub">$13C $0.55 · $13P $0.78</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $15 <small>5.6k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $12 <small>2.5k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$13.00</div>
-            <div class="val-sub">≈ $1,543 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-rose">1.71万</div>
-            <div class="val-sub">C 7,089 / P 9,976 · <span class="pc-hot">1.41</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">3.57万</div>
-            <div class="val-sub">C 2.26万 / P 1.31万 · <span class="pc-mid">0.58</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-pos">+5,046</span></div>
-            <div class="val-sub">C +4,471 / P <span class="">+575</span></div>
-          </td>
-          <td class="note-col">C:$15(5.6k (+1,900)) · P:$12(2.5k)</td>
+          <td><span class="pill badge-pos">正Gamma (+0.78)</span></td>
+          <td class="num-col"><div class="val-main">$11.95</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $13</span><span class="wall-sep">/</span><span class="wall-p">P $12</span></td>
+          <td class="num-col"><div class="mp-col">$12.00</div><div class="val-sub">≈ $1,432 ETH</div></td>
+          <td class="num-col"><div class="val-main">±211.1万</div><div class="val-sub">痛点额 9520.1万</div></td>
+          <td class="num-col"><div class="val-main ">1.61万</div><div class="val-sub">C 1.29万 / P 3,130 · <span class="pc-bull">0.24</span></div></td>
+          <td class="num-col"><div class="val-main ">7.67万</div><div class="val-sub">C 5.00万 / P 2.68万 · <span class="pc-mid">0.54</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1.41万</div><div class="val-sub">外 6.27万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 106.1%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/01/08(W)</span> <span class="dte-txt">16d 14h</span></div>
-            <div class="exp-tag">轻仓过渡合约</div>
+            <div class="exp-top"><span class="exp-date">2026/12/31(W)</span> <span class="dte-txt">8天</span></div>
+            <div class="exp-tag">近端博弈 · ATM IV 84%</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">84.11% <span style="color:#cbd5e1">/</span> 91.42%</div>
-            <div class="val-sub">$13C $0.83 · $13P $1.11</div>
+          <td><span class="pill badge-pos">正Gamma (+1.56)</span></td>
+          <td class="num-col"><div class="val-main">$11.17</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $13</span><span class="wall-sep">/</span><span class="wall-p">P $12</span></td>
+          <td class="num-col"><div class="mp-col">$12.00</div><div class="val-sub">≈ $1,432 ETH</div></td>
+          <td class="num-col"><div class="val-main">±67.4万</div><div class="val-sub">痛点额 4136.0万</div></td>
+          <td class="num-col"><div class="val-main ">8,156</div><div class="val-sub">C 6,187 / P 1,969 · <span class="pc-bull">0.32</span></div></td>
+          <td class="num-col"><div class="val-main ">3.63万</div><div class="val-sub">C 2.52万 / P 1.11万 · <span class="pc-mid">0.44</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 6,269</div><div class="val-sub">外 3.00万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 84.0%</div></td>
+        </tr>
+
+        <tr>
+          <td class="col-exp">
+            <div class="exp-top"><span class="exp-date">2027/01/08(W)</span> <span class="dte-txt">16天</span></div>
+            <div class="exp-tag">ATM IV 86% · 痛点$12</div>
           </td>
-          <td class="wall-col">
-            <span class="wall-c">C $15 <small>929</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $10 <small>1.0k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$12.00</div>
-            <div class="val-sub">≈ $1,424 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">3,456</div>
-            <div class="val-sub">C 3,174 / P 282 · <span class="pc-bull">0.09</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">6,649</div>
-            <div class="val-sub">C 4,425 / P 2,224 · <span class="pc-mid">0.50</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+880</span></div>
-            <div class="val-sub">C +135 / P <span class="">+745</span></div>
-          </td>
-          <td class="note-col">C:$15(929) · P:$10(1.0k (+647))</td>
+          <td><span class="pill badge-pos">正Gamma (+2.04)</span></td>
+          <td class="num-col"><div class="val-main">$10.69</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $17</span><span class="wall-sep">/</span><span class="wall-p">P $10</span></td>
+          <td class="num-col"><div class="mp-col">$12.00</div><div class="val-sub">≈ $1,432 ETH</div></td>
+          <td class="num-col"><div class="val-main">±17.6万</div><div class="val-sub">痛点额 709.8万</div></td>
+          <td class="num-col"><div class="val-main ">3,409</div><div class="val-sub">C 3,127 / P 282 · <span class="pc-bull">0.09</span></div></td>
+          <td class="num-col"><div class="val-main ">9,218</div><div class="val-sub">C 6,825 / P 2,393 · <span class="pc-bull">0.35</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1,331</div><div class="val-sub">外 7,887</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 86.5%</div></td>
         </tr>
 
         <tr class="row-major">
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/01/15</span> <span class="dte-txt">23d 14h</span></div>
-            <div class="exp-tag">第一主力 · 57.9万OI</div>
+            <div class="exp-top"><span class="exp-date">2027/01/15</span> <span class="dte-txt">23天</span></div>
+            <div class="exp-tag">第一主力 · 58.1万OI</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">87.71% <span style="color:#cbd5e1">/</span> 91.90%</div>
-            <div class="val-sub">$13C $1.03 · $13P $1.33</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $25 <small>47.9k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $18 <small>16.6k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$16.00</div>
-            <div class="val-sub">≈ $1,899 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">1.30万</div>
-            <div class="val-sub">C 1.08万 / P 2,173 · <span class="pc-bull">0.20</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-blue">57.87万</div>
-            <div class="val-sub">C 49.39万 / P 8.48万 · <span class="pc-bull">0.17</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+2,081</span></div>
-            <div class="val-sub">C +1,293 / P <span class="">+788</span></div>
-          </td>
-          <td class="note-col">C:$25(47.9k) · P:$18(16.6k)</td>
+          <td><span class="pill badge-pos">正Gamma (+0.69)</span></td>
+          <td class="num-col"><div class="val-main">$12.04</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $15</span><span class="wall-sep">/</span><span class="wall-p">P $12</span></td>
+          <td class="num-col"><div class="mp-col">$16.00</div><div class="val-sub">≈ $1,909 ETH</div></td>
+          <td class="num-col"><div class="val-main">±1117.1万</div><div class="val-sub">痛点额 33.19亿</div></td>
+          <td class="num-col"><div class="val-main ">1.23万</div><div class="val-sub">C 1.05万 / P 1,803 · <span class="pc-bull">0.17</span></div></td>
+          <td class="num-col"><div class="val-main txt-blue">58.10万</div><div class="val-sub">C 49.65万 / P 8.45万 · <span class="pc-bull">0.17</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 6.03万</div><div class="val-sub">外 52.07万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 87.7%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/01/22(W)</span> <span class="dte-txt">30d 14h</span></div>
-            <div class="exp-tag">轻仓过渡合约</div>
+            <div class="exp-top"><span class="exp-date">2027/01/22(W)</span> <span class="dte-txt">30天</span></div>
+            <div class="exp-tag">ATM IV 85% · 痛点$12</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">81.49% <span style="color:#cbd5e1">/</span> 93.62%</div>
-            <div class="val-sub">$13C $1.04 · $13P $1.61</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $14 <small>1.3k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $9 <small>500</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$12.00</div>
-            <div class="val-sub">≈ $1,424 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">555</div>
-            <div class="val-sub">C 413 / P 142 · <span class="pc-bull">0.34</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">7,015</div>
-            <div class="val-sub">C 4,799 / P 2,216 · <span class="pc-mid">0.46</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+188</span></div>
-            <div class="val-sub">C +100 / P <span class="">+88</span></div>
-          </td>
-          <td class="note-col">C:$14(1.3k) · P:$9(500)</td>
+          <td><span class="pill badge-pos">正Gamma (+4.09)</span></td>
+          <td class="num-col"><div class="val-main">$8.64</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $14</span><span class="wall-sep">/</span><span class="wall-p">P $12</span></td>
+          <td class="num-col"><div class="mp-col">$12.00</div><div class="val-sub">≈ $1,432 ETH</div></td>
+          <td class="num-col"><div class="val-main">±6.7万</div><div class="val-sub">痛点额 555.4万</div></td>
+          <td class="num-col"><div class="val-main ">260</div><div class="val-sub">C 156 / P 104 · <span class="pc-mid">0.67</span></div></td>
+          <td class="num-col"><div class="val-main ">7,137</div><div class="val-sub">C 4,889 / P 2,248 · <span class="pc-mid">0.46</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 2,067</div><div class="val-sub">外 5,070</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 85.4%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/01/29(W)</span> <span class="dte-txt">37d 14h</span></div>
-            <div class="exp-tag">轻仓过渡合约</div>
+            <div class="exp-top"><span class="exp-date">2027/01/29(W)</span> <span class="dte-txt">37天</span></div>
+            <div class="exp-tag">ATM IV 87% · 痛点$11</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">86.36% <span style="color:#cbd5e1">/</span> 92.98%</div>
-            <div class="val-sub">$13C $1.35 · $13P $1.76</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $11 <small>460</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $7 <small>142</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$11.00</div>
-            <div class="val-sub">≈ $1,305 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">1,565</div>
-            <div class="val-sub">C 1,163 / P 402 · <span class="pc-bull">0.35</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">2,462</div>
-            <div class="val-sub">C 1,909 / P 553 · <span class="pc-bull">0.29</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+350</span></div>
-            <div class="val-sub">C +296 / P <span class="">+54</span></div>
-          </td>
-          <td class="note-col">C:$11(460) · P:$7(142)</td>
-        </tr>
-
-        <tr class="row-alert">
-          <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/02/19</span> <span class="dte-txt">58d 14h</span></div>
-            <div class="exp-tag">Put增仓 +1.19万 · 防守异动</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main">84.13% <span style="color:#cbd5e1">/</span> 84.98%</div>
-            <div class="val-sub">$13C $1.64 · $13P $1.85</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $30 <small>18.3k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $10 <small>16.4k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$15.00</div>
-            <div class="val-sub">≈ $1,780 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">5,860</div>
-            <div class="val-sub">C 4,344 / P 1,516 · <span class="pc-bull">0.35</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-blue">12.87万</div>
-            <div class="val-sub">C 8.88万 / P 3.99万 · <span class="pc-mid">0.45</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-rose">+1.39万</span></div>
-            <div class="val-sub">C +2,044 / P <span class="pc-hot">+1.19万</span></div>
-          </td>
-          <td class="note-col">C:$30(18.3k) · P:$10(16.4k (+1.10万))</td>
+          <td><span class="pill badge-pos">正Gamma (+5.64)</span></td>
+          <td class="num-col"><div class="val-main">$7.09</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $13</span><span class="wall-sep">/</span><span class="wall-p">P $13</span></td>
+          <td class="num-col"><div class="mp-col">$11.00</div><div class="val-sub">≈ $1,313 ETH</div></td>
+          <td class="num-col"><div class="val-main">±4.1万</div><div class="val-sub">痛点额 287.3万</div></td>
+          <td class="num-col"><div class="val-main ">1,556</div><div class="val-sub">C 1,156 / P 400 · <span class="pc-bull">0.35</span></div></td>
+          <td class="num-col"><div class="val-main ">3,747</div><div class="val-sub">C 2,902 / P 845 · <span class="pc-bull">0.29</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1,137</div><div class="val-sub">外 2,610</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 87.4%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/03/19</span> <span class="dte-txt">86d 13h</span></div>
+            <div class="exp-top"><span class="exp-date">2027/02/19</span> <span class="dte-txt">58天</span></div>
+            <div class="exp-tag">中坚月度 · 13.0万OI</div>
+          </td>
+          <td><span class="pill badge-pos">正Gamma (+1.19)</span></td>
+          <td class="num-col"><div class="val-main">$11.54</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $20</span><span class="wall-sep">/</span><span class="wall-p">P $10</span></td>
+          <td class="num-col"><div class="mp-col">$15.00</div><div class="val-sub">≈ $1,790 ETH</div></td>
+          <td class="num-col"><div class="val-main">±177.4万</div><div class="val-sub">痛点额 1.61亿</div></td>
+          <td class="num-col"><div class="val-main ">5,317</div><div class="val-sub">C 3,888 / P 1,429 · <span class="pc-mid">0.37</span></div></td>
+          <td class="num-col"><div class="val-main txt-blue">12.97万</div><div class="val-sub">C 9.01万 / P 3.96万 · <span class="pc-mid">0.44</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1.74万</div><div class="val-sub">外 11.23万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 85.1%</div></td>
+        </tr>
+
+        <tr>
+          <td class="col-exp">
+            <div class="exp-top"><span class="exp-date">2027/03/19</span> <span class="dte-txt">86天</span></div>
             <div class="exp-tag">中坚月度 · 11.1万OI</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">85.09% <span style="color:#cbd5e1">/</span> 83.96%</div>
-            <div class="val-sub">$13C $2.07 · $13P $2.36</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $20 <small>19.4k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $10 <small>4.0k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$16.00</div>
-            <div class="val-sub">≈ $1,899 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">3,824</div>
-            <div class="val-sub">C 3,180 / P 644 · <span class="pc-bull">0.20</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-blue">11.07万</div>
-            <div class="val-sub">C 8.53万 / P 2.54万 · <span class="pc-bull">0.30</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+2,518</span></div>
-            <div class="val-sub">C +448 / P <span class="pc-hot">+2,070</span></div>
-          </td>
-          <td class="note-col">C:$20(19.4k) · P:$10(4.0k)</td>
+          <td><span class="pill badge-pos">正Gamma (+3.80)</span></td>
+          <td class="num-col"><div class="val-main">$8.93</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $20</span><span class="wall-sep">/</span><span class="wall-p">P $15</span></td>
+          <td class="num-col"><div class="mp-col">$16.00</div><div class="val-sub">≈ $1,909 ETH</div></td>
+          <td class="num-col"><div class="val-main">±155.9万</div><div class="val-sub">痛点额 1.54亿</div></td>
+          <td class="num-col"><div class="val-main ">3,424</div><div class="val-sub">C 2,931 / P 493 · <span class="pc-bull">0.17</span></div></td>
+          <td class="num-col"><div class="val-main txt-blue">11.07万</div><div class="val-sub">C 8.53万 / P 2.54万 · <span class="pc-bull">0.30</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1.53万</div><div class="val-sub">外 9.54万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 85.8%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/05/21</span> <span class="dte-txt">149d 13h</span></div>
-            <div class="exp-tag">痛点 $18 · 墙 $25</div>
+            <div class="exp-top"><span class="exp-date">2027/05/21</span> <span class="dte-txt">149天</span></div>
+            <div class="exp-tag">ATM IV 86% · 痛点$17</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">80.65% <span style="color:#cbd5e1">/</span> 87.84%</div>
-            <div class="val-sub">$13C $2.38 · $13P $2.95</div>
+          <td><span class="pill badge-pos">正Gamma (+1.80)</span></td>
+          <td class="num-col"><div class="val-main">$10.93</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $25</span><span class="wall-sep">/</span><span class="wall-p">P $16</span></td>
+          <td class="num-col"><div class="mp-col">$17.00</div><div class="val-sub">≈ $2,029 ETH</div></td>
+          <td class="num-col"><div class="val-main">±18.6万</div><div class="val-sub">痛点额 3224.4万</div></td>
+          <td class="num-col"><div class="val-main ">1,388</div><div class="val-sub">C 1,251 / P 137 · <span class="pc-bull">0.11</span></div></td>
+          <td class="num-col"><div class="val-main ">3.18万</div><div class="val-sub">C 1.82万 / P 1.36万 · <span class="pc-hot">0.75</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 9,994</div><div class="val-sub">外 2.18万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 86.5%</div></td>
+        </tr>
+
+        <tr>
+          <td class="col-exp">
+            <div class="exp-top"><span class="exp-date">2027/06/17</span> <span class="dte-txt">176天</span></div>
+            <div class="exp-tag">ATM IV 87% · 痛点$15</div>
           </td>
-          <td class="wall-col">
-            <span class="wall-c">C $25 <small>2.2k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $8 <small>2.1k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$18.00</div>
-            <div class="val-sub">≈ $2,136 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">2,065</div>
-            <div class="val-sub">C 1,317 / P 748 · <span class="pc-mid">0.57</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">3.17万</div>
-            <div class="val-sub">C 1.81万 / P 1.37万 · <span class="pc-hot">0.76</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+219</span></div>
-            <div class="val-sub">C +89 / P <span class="">+130</span></div>
-          </td>
-          <td class="note-col">C:$25(2.2k) · P:$8(2.1k)</td>
+          <td><span class="pill badge-pos">正Gamma (+6.49)</span></td>
+          <td class="num-col"><div class="val-main">$6.24</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $20</span><span class="wall-sep">/</span><span class="wall-p">P $16</span></td>
+          <td class="num-col"><div class="mp-col">$15.00</div><div class="val-sub">≈ $1,790 ETH</div></td>
+          <td class="num-col"><div class="val-main">±59.5万</div><div class="val-sub">痛点额 9175.7万</div></td>
+          <td class="num-col"><div class="val-main ">3,625</div><div class="val-sub">C 3,384 / P 241 · <span class="pc-bull">0.07</span></div></td>
+          <td class="num-col"><div class="val-main ">7.44万</div><div class="val-sub">C 5.16万 / P 2.27万 · <span class="pc-mid">0.44</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1.25万</div><div class="val-sub">外 6.18万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 86.6%</div></td>
         </tr>
 
         <tr class="row-alert">
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/06/17</span> <span class="dte-txt">176d 13h</span></div>
-            <div class="exp-tag">Put增仓 +4,860 · 防守异动</div>
+            <div class="exp-top"><span class="exp-date">2027/08/20</span> <span class="dte-txt">240天</span></div>
+            <div class="exp-tag">Put放量 · P/C 18.25</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">84.85% <span style="color:#cbd5e1">/</span> 88.81%</div>
-            <div class="val-sub">$13C $3.00 · $13P $3.15</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $40 <small>7.9k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $8 <small>5.5k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$15.00</div>
-            <div class="val-sub">≈ $1,780 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">4,757</div>
-            <div class="val-sub">C 3,575 / P 1,182 · <span class="pc-bull">0.33</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">7.20万</div>
-            <div class="val-sub">C 4.94万 / P 2.26万 · <span class="pc-mid">0.46</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-rose">+6,625</span></div>
-            <div class="val-sub">C +1,765 / P <span class="pc-hot">+4,860</span></div>
-          </td>
-          <td class="note-col">C:$40(7.9k) · P:$8(5.5k (+4,800))</td>
+          <td><span class="pill badge-pos">正Gamma (+6.92)</span></td>
+          <td class="num-col"><div class="val-main">$5.81</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $19</span><span class="wall-sep">/</span><span class="wall-p">P $12</span></td>
+          <td class="num-col"><div class="mp-col">$15.00</div><div class="val-sub">≈ $1,790 ETH</div></td>
+          <td class="num-col"><div class="val-main">±833</div><div class="val-sub">痛点额 10.8万</div></td>
+          <td class="num-col"><div class="val-main txt-rose">77</div><div class="val-sub">C 4 / P 73 · <span class="pc-hot">18.25</span></div></td>
+          <td class="num-col"><div class="val-main ">259</div><div class="val-sub">C 154 / P 105 · <span class="pc-mid">0.68</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 23</div><div class="val-sub">外 236</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 84.7%</div></td>
         </tr>
 
         <tr class="row-alert">
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/08/20</span> <span class="dte-txt">240d 13h</span></div>
-            <div class="exp-tag">Put放量 P/C 1.26</div>
+            <div class="exp-top"><span class="exp-date">2027/09/17</span> <span class="dte-txt">268天</span></div>
+            <div class="exp-tag">Put放量 · P/C 3.99</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">82.38% <span style="color:#cbd5e1">/</span> 86.26%</div>
-            <div class="val-sub">$13C $3.24 · $13P $3.42</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $19 <small>88</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $19 <small>16</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$15.00</div>
-            <div class="val-sub">≈ $1,780 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-rose">140</div>
-            <div class="val-sub">C 62 / P 78 · <span class="pc-hot">1.26</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">185</div>
-            <div class="val-sub">C 150 / P 35 · <span class="pc-bull">0.23</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+7</span></div>
-            <div class="val-sub">C +3 / P <span class="">+4</span></div>
-          </td>
-          <td class="note-col">C:$19(88) · P:$19(16)</td>
-        </tr>
-
-        <tr class="row-alert">
-          <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2027/09/17</span> <span class="dte-txt">268d 13h</span></div>
-            <div class="exp-tag">Put增仓 +3,035 · 防守异动</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main">80.61% <span style="color:#cbd5e1">/</span> 86.45%</div>
-            <div class="val-sub">$13C $3.45 · $13P $3.70</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $25 <small>1.9k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $10 <small>6.0k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$15.00</div>
-            <div class="val-sub">≈ $1,780 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-rose">2,719</div>
-            <div class="val-sub">C 809 / P 1,910 · <span class="pc-hot">2.36</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">2.51万</div>
-            <div class="val-sub">C 1.43万 / P 1.08万 · <span class="pc-hot">0.76</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-rose">+3,490</span></div>
-            <div class="val-sub">C +455 / P <span class="pc-hot">+3,035</span></div>
-          </td>
-          <td class="note-col">C:$25(1.9k) · P:$10(6.0k (+2,700))</td>
+          <td><span class="pill badge-pos">正Gamma (+2.36)</span></td>
+          <td class="num-col"><div class="val-main">$10.37</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $25</span><span class="wall-sep">/</span><span class="wall-p">P $10</span></td>
+          <td class="num-col"><div class="mp-col">$15.00</div><div class="val-sub">≈ $1,790 ETH</div></td>
+          <td class="num-col"><div class="val-main">±13.9万</div><div class="val-sub">痛点额 2354.9万</div></td>
+          <td class="num-col"><div class="val-main txt-rose">1,222</div><div class="val-sub">C 245 / P 977 · <span class="pc-hot">3.99</span></div></td>
+          <td class="num-col"><div class="val-main ">2.61万</div><div class="val-sub">C 1.44万 / P 1.17万 · <span class="pc-hot">0.81</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 5,285</div><div class="val-sub">外 2.08万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 84.7%</div></td>
         </tr>
 
         <tr class="row-major">
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2028/01/21</span> <span class="dte-txt">394d 14h</span></div>
-            <div class="exp-tag">第二主力 · 37.2万OI</div>
+            <div class="exp-top"><span class="exp-date">2028/01/21</span> <span class="dte-txt">394天</span></div>
+            <div class="exp-tag">第二主力 · 37.1万OI</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">84.61% <span style="color:#cbd5e1">/</span> 83.06%</div>
-            <div class="val-sub">$13C $4.47 · $13P $4.21</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $95 <small>47.5k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $15 <small>24.0k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$20.00</div>
-            <div class="val-sub">≈ $2,373 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">2,802</div>
-            <div class="val-sub">C 2,178 / P 624 · <span class="pc-bull">0.29</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-blue">37.24万</div>
-            <div class="val-sub">C 28.75万 / P 8.50万 · <span class="pc-bull">0.30</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+3,343</span></div>
-            <div class="val-sub">C +1,444 / P <span class="">+1,899</span></div>
-          </td>
-          <td class="note-col">C:$95(47.5k) · P:$15(24.0k)</td>
+          <td><span class="pill badge-pos">正Gamma (+11.02)</span></td>
+          <td class="num-col"><div class="val-main">$1.71</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $20</span><span class="wall-sep">/</span><span class="wall-p">P $15</span></td>
+          <td class="num-col"><div class="mp-col">$20.00</div><div class="val-sub">≈ $2,386 ETH</div></td>
+          <td class="num-col"><div class="val-main">±529.9万</div><div class="val-sub">痛点额 14.13亿</div></td>
+          <td class="num-col"><div class="val-main ">2,709</div><div class="val-sub">C 2,164 / P 545 · <span class="pc-bull">0.25</span></div></td>
+          <td class="num-col"><div class="val-main txt-blue">37.13万</div><div class="val-sub">C 28.77万 / P 8.36万 · <span class="pc-bull">0.29</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 8.28万</div><div class="val-sub">外 28.85万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 83.3%</div></td>
         </tr>
 
         <tr>
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2028/06/16</span> <span class="dte-txt">541d 13h</span></div>
+            <div class="exp-top"><span class="exp-date">2028/06/16</span> <span class="dte-txt">541天</span></div>
             <div class="exp-tag">中坚月度 · 10.3万OI</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">80.90% <span style="color:#cbd5e1">/</span> 81.51%</div>
-            <div class="val-sub">$13C $4.85 · $13P $4.75</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $40 <small>17.9k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $13 <small>18.2k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$25.00</div>
-            <div class="val-sub">≈ $2,966 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">338</div>
-            <div class="val-sub">C 218 / P 120 · <span class="pc-mid">0.55</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-blue">10.29万</div>
-            <div class="val-sub">C 5.90万 / P 4.40万 · <span class="pc-hot">0.75</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+377</span></div>
-            <div class="val-sub">C +176 / P <span class="">+201</span></div>
-          </td>
-          <td class="note-col">C:$40(17.9k) · P:$13(18.2k)</td>
+          <td><span class="pill badge-pos">正Gamma (+5.90)</span></td>
+          <td class="num-col"><div class="val-main">$6.83</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $40</span><span class="wall-sep">/</span><span class="wall-p">P $13</span></td>
+          <td class="num-col"><div class="mp-col">$25.00</div><div class="val-sub">≈ $2,983 ETH</div></td>
+          <td class="num-col"><div class="val-main">±38.0万</div><div class="val-sub">痛点额 8238.5万</div></td>
+          <td class="num-col"><div class="val-main ">174</div><div class="val-sub">C 159 / P 15 · <span class="pc-bull">0.09</span></div></td>
+          <td class="num-col"><div class="val-main txt-blue">10.30万</div><div class="val-sub">C 5.90万 / P 4.40万 · <span class="pc-hot">0.74</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 4.44万</div><div class="val-sub">外 5.85万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 82.8%</div></td>
         </tr>
 
         <tr class="row-alert">
           <td class="col-exp">
-            <div class="exp-top"><span class="exp-date">2029/01/19</span> <span class="dte-txt">758d 14h</span></div>
-            <div class="exp-tag">Put放量 P/C 2.45</div>
+            <div class="exp-top"><span class="exp-date">2029/01/19</span> <span class="dte-txt">758天</span></div>
+            <div class="exp-tag">Put放量 · P/C 1.91</div>
           </td>
-          <td class="num-col">
-            <div class="val-main">81.31% <span style="color:#cbd5e1">/</span> 82.70%</div>
-            <div class="val-sub">$13C $5.70 · $13P $5.35</div>
-          </td>
-          <td class="wall-col">
-            <span class="wall-c">C $40 <small>13.9k</small></span>
-            <span class="wall-sep">/</span>
-            <span class="wall-p">P $13 <small>2.8k</small></span>
-          </td>
-          <td class="num-col">
-            <div class="mp-col">$15.00</div>
-            <div class="val-sub">≈ $1,780 ETH</div>
-          </td>
-          <td class="num-col">
-            <div class="val-main txt-rose">3,391</div>
-            <div class="val-sub">C 984 / P 2,407 · <span class="pc-hot">2.45</span></div>
-          </td>
-          <td class="num-col">
-            <div class="val-main ">4.77万</div>
-            <div class="val-sub">C 3.70万 / P 1.07万 · <span class="pc-bull">0.29</span></div>
-          </td>
-          <td class="num-col">
-            <div><span class="pill badge-neu">+555</span></div>
-            <div class="val-sub">C +687 / P <span class="">-132</span></div>
-          </td>
-          <td class="note-col">C:$40(13.9k) · P:$13(2.8k)</td>
+          <td><span class="pill badge-pos">正Gamma (+12.01)</span></td>
+          <td class="num-col"><div class="val-main">$0.72</div><div class="val-sub">现价 $12.73</div></td>
+          <td class="wall-col"><span class="wall-c">C $40</span><span class="wall-sep">/</span><span class="wall-p">P $13</span></td>
+          <td class="num-col"><div class="mp-col">$15.00</div><div class="val-sub">≈ $1,790 ETH</div></td>
+          <td class="num-col"><div class="val-main">±27.1万</div><div class="val-sub">痛点额 4938.1万</div></td>
+          <td class="num-col"><div class="val-main txt-rose">2,858</div><div class="val-sub">C 983 / P 1,875 · <span class="pc-hot">1.91</span></div></td>
+          <td class="num-col"><div class="val-main ">4.97万</div><div class="val-sub">C 3.73万 / P 1.24万 · <span class="pc-bull">0.33</span></div></td>
+          <td class="num-col"><div class="val-sub-dark">内 1.02万</div><div class="val-sub">外 3.95万</div></td>
+          <td class="num-col"><div class="val-main ">首日基线</div><div class="val-sub">ATM IV 83.3%</div></td>
         </tr></tbody>
       <tfoot>
         <tr>
-          <td style="text-align:left;">全链 15 期合计（938 合约）</td>
-          <td class="num-col">30d IV 92.6% / HV 90.6%</td>
-          <td style="text-align:center;">27/01/15 (57.9万) / 28/01/21 (37.2万)</td>
-          <td class="num-col" style="color:#1d4ed8;">现价 $12.81 / NAV $15.51</td>
-          <td class="num-col">9.16万（C 5.48万 / P 3.67万 · 0.67）</td>
-          <td class="num-col">161.96万（C 121.05万 / P 40.90万 · 0.34）</td>
-          <td class="num-col" style="color:#be123c;">+4.78万（C +1.94万 / P +2.84万）</td>
-          <td style="text-align:left;color:#475569;">Put 与 Call 净增差 +9,078 张</td>
+          <td style="text-align:left;">全链 15 期合计（100% 合约）</td>
+          <td style="text-align:left;color:#15803d;">15/15 正Gamma</td>
+          <td class="num-col">现价 $12.73</td>
+          <td style="text-align:center;">27/01/15 / 28/01/21</td>
+          <td class="num-col" style="color:#1d4ed8;">NAV $15.90</td>
+          <td class="num-col">峰值 ±1117.1万</td>
+          <td class="num-col">6.25万（P/C 0.27）</td>
+          <td class="num-col">161.10万（P/C 0.31）</td>
+          <td class="num-col">内 28.32万 / 外 132.78万</td>
+          <td class="num-col">次日起自动对比</td>
         </tr>
       </tfoot>
     </table>
   </div>
 
+  <!-- 3 BOTTOM TACTICAL PHASE CARDS -->
   <div class="phases-grid">
     <div class="phase-card phase-1">
-      <div class="phase-head"><span class="phase-title pt-1">维度 1 · ETH 国库与 mNAV 折溢价</span><span class="phase-pill pp-1">-17.38%</span></div>
+      <div class="phase-head"><span class="phase-title pt-1">阶段 1 · 近端周度博弈（26/12/24 等）</span><span class="phase-pill pp-1">$12–$13 区间</span></div>
       <div class="phase-body">
-        当前 BMNR 股价 <strong>$12.81</strong> 对应 mNAV <strong>0.826×</strong>，相对每股净资产 <strong>$15.51</strong> 处于 <strong>-17.38%</strong> 状态；每股隐含 <strong>0.00976 ETH</strong>，实时走势与 ETH（$1,520）高度联动。
+        最近到期日 <strong>2026/12/24（1天）</strong>持仓 7.67万、当日成交 1.61万（P/C 0.24）；上方看涨墙 <strong>$13</strong>、下方看跌墙 <strong>$12</strong> 与最大痛点 <strong>$12.00</strong> 构成短线核心波动箱体。
       </div>
     </div>
     <div class="phase-card phase-2">
-      <div class="phase-head"><span class="phase-title pt-2">维度 2 · 资金流与隔夜持仓变动</span><span class="phase-pill pp-2">RTH Call 65.8%</span></div>
+      <div class="phase-head"><span class="phase-title pt-2">阶段 2 · 主力月度与 LEAPS 枢纽</span><span class="phase-pill pp-2">27/01/15 + 28/01/21</span></div>
       <div class="phase-body">
-        24H 常规时段权利金流合计 <strong>$317.72K</strong>（Call 65.8%），全链单日持仓净变动 <strong>+4.78万</strong>（Call +1.94万 / Put +2.84万）；异动聚焦于 <strong>27/02/19 Put +1.19万</strong> 与 <strong>26/12/24 Call +5,951</strong>。
+        第一大仓位 <strong>2027/01/15（58.10万 OI，总GEX轴 ±1117.1万，最大痛点 $16.00）</strong>与第二大仓位 <strong>2028/01/21（37.13万 OI，最大痛点 $20.00）</strong>合计锁仓全链 <strong>59.1%</strong>，决定中长线筹码重力中心。
       </div>
     </div>
     <div class="phase-card phase-3">
-      <div class="phase-head"><span class="phase-title pt-3">维度 3 · 云端自动化双时段巡检</span><span class="phase-pill pp-3">06:00 + 20:45 BJT</span></div>
+      <div class="phase-head"><span class="phase-title pt-3">阶段 3 · ETH 估值锚与云端双轨自动监控</span><span class="phase-pill pp-3">mNAV 0.801× · 零验证码</span></div>
       <div class="phase-body">
-        本看板由 GitHub Actions 零成本云端自动生成，美股交易日每天 <strong>06:00 BJT（盘后复盘）</strong>与 <strong>20:45 BJT（OCC清算最准版）</strong>自动刷新 GitHub Pages 并推送高清长图至 Telegram；实时 mNAV 监控请查看 <strong>mnav.html</strong>。
+        当前 BMNR 相对 NAV（$15.90）折价 <strong>-19.9%</strong>，质押年化 <strong>$204.10M</strong>。本看板由 GitHub Actions 免登录双源自动驱动：美股交易日 <strong>06:00 &amp; 20:45 BJT</strong> 自动刷新全链期权长图，另每 <strong>15 分钟</strong>实时巡检 mNAV 并自动推送 Telegram 告警。
       </div>
     </div>
   </div>
 
   <div class="footer-bar">
-    <div>数据来源：bmnreth.com/app &amp; /app/options（GitHub Actions 全自动采集） · 仅作客观数据可视化呈现</div>
-    <div>BMNR $12.81 · ETH $1,520 · mNAV 0.826 (-17.38%) · 全15期 OI 161.96万 (+4.78万)</div>
+    <div>数据来源：bmnrmnavtracker.com（ETH 国库 · mNAV · 质押） + CBOE OPRA（BMNR 全15到期日 938 合约） · GitHub Actions 全自动构建</div>
+    <div>BMNR $12.73 · ETH $1,519 · mNAV 0.801× (-19.9%) · 全链 OI 161.10万 · 15/15 正Gamma</div>
   </div>
+
 </div>
 
 <script>
-function switchMode(mode) {
+function switchBar(mode) {
   document.getElementById('chartOI').style.display = mode === 'oi' ? 'block' : 'none';
-  document.getElementById('chartChg').style.display = mode === 'chg' ? 'block' : 'none';
   document.getElementById('chartVol').style.display = mode === 'vol' ? 'block' : 'none';
   document.getElementById('btnOI').classList.toggle('active', mode === 'oi');
-  document.getElementById('btnChg').classList.toggle('active', mode === 'chg');
   document.getElementById('btnVol').classList.toggle('active', mode === 'vol');
   const sub = document.getElementById('barSubText');
   const lg = document.getElementById('barLegend');
   if (mode === 'oi') {
-    sub.textContent = '全15期合计持仓 161.96万（Call 121.05万 / Put 40.90万 · P/C 0.34），前两大主力锁仓 58.7%';
+    sub.textContent = '全15期合计持仓 161.10万（Call 123.01万 / Put 38.10万 · P/C 0.31）';
     lg.innerHTML = '<span class="lg-item"><span class="lg-swatch" style="background:#10b981;"></span>看涨持仓 Call OI (万张)</span><span class="lg-item"><span class="lg-swatch" style="background:#f43f5e;"></span>看跌持仓 Put OI (万张)</span>';
-  } else if (mode === 'chg') {
-    sub.textContent = '单日全链净增 +4.78万（Call +1.94万 / Put +2.84万）';
-    lg.innerHTML = '<span class="lg-item"><span class="lg-swatch" style="background:#10b981;"></span>看涨日增 Call OI Chg (千张)</span><span class="lg-item"><span class="lg-swatch" style="background:#f43f5e;"></span>看跌日增 Put OI Chg (千张)</span>';
   } else {
-    sub.textContent = '全15期 24H 总成交 9.16万（Call 5.48万 / Put 3.67万 · P/C 0.67）';
+    sub.textContent = '全15期当日总成交 6.25万（Call 4.91万 / Put 1.35万 · P/C 0.27）';
     lg.innerHTML = '<span class="lg-item"><span class="lg-swatch" style="background:#10b981;"></span>看涨成交 Call Vol (万张)</span><span class="lg-item"><span class="lg-swatch" style="background:#f43f5e;"></span>看跌成交 Put Vol (万张)</span>';
   }
 }
