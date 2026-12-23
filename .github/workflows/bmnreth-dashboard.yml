@@ -1,4 +1,4 @@
-name: BMNR bmnreth.com Full-Ecosystem Dashboard
+name: BMNR Fusion Full-Ecosystem Dashboard (mNAV + CBOE GEX)
 
 on:
   schedule:
@@ -44,39 +44,32 @@ jobs:
           playwright install chromium
           playwright install-deps chromium
 
-      - name: Fetch live bmnreth.com /app & /app/options data
-        env:
-          BMNRETH_EMAIL: ${{ secrets.BMNRETH_EMAIL }}
-          BMNRETH_PASSWORD: ${{ secrets.BMNRETH_PASSWORD }}
-        run: python scripts/fetch_bmnreth.py
-
-      - name: Build dynamic white-theme dashboard HTML (docs/index.html)
-        run: python scripts/build_bmnreth_html.py
+      - name: Run Fusion Pipeline (bmnrmnavtracker + CBOE OPRA + GEX + Daily OI Chg)
+        run: python scripts/run_fusion_dashboard.py
 
       - name: Render 2x Retina full-page PNG (docs/latest.png)
         run: |
           python scripts/render_png.py docs/index.html docs/latest.png 1860
           mkdir -p docs/archive
           STAMP=$(TZ=Asia/Shanghai date +%Y-%m-%d_%H%M)
-          cp docs/latest.png "docs/archive/BMNR_bmnreth_${STAMP}.png"
-          # Keep only latest 30 archived PNGs to keep repo lightweight
-          ls -1t docs/archive/BMNR_bmnreth_*.png | tail -n +31 | xargs -r rm -f
+          cp docs/latest.png "docs/archive/BMNR_Fusion_${STAMP}.png"
+          ls -1t docs/archive/BMNR_Fusion_*.png | tail -n +31 | xargs -r rm -f
 
       - name: Send dashboard PNG & summary to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python scripts/send_telegram.py dashboard data/bmnreth_latest.json docs/latest.png
+        run: python scripts/send_telegram.py dashboard data/fusion_latest.json docs/latest.png
 
       - name: Commit updated data & docs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bmnreth_latest.json docs/
+          git add data/ docs/
           if ! git diff --cached --quiet; then
             STAMP=$(TZ=Asia/Shanghai date +"%Y-%m-%d %H:%M BJT")
-            git commit -m "chore: update bmnreth dashboard (${STAMP})"
+            git commit -m "chore: update BMNR fusion dashboard (${STAMP})"
             git pull --rebase origin main || true
             git push origin HEAD:main
           fi
