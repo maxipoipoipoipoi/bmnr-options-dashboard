@@ -1,0 +1,94 @@
+name: BMNR bmnreth.com Full-Ecosystem Dashboard
+
+on:
+  schedule:
+    # 北京时间 周二至周六 06:00 (美股周一至周五收盘后复盘)
+    - cron: "0 22 * * 1-5"
+    # 北京时间 周一至周五 20:45 (美股 OCC 清算完成最准版)
+    - cron: "45 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "bmnr-pages-and-data"
+  cancel-in-progress: false
+
+jobs:
+  build-and-notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install CJK fonts for crisp Chinese PNG rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Fetch live bmnreth.com /app & /app/options data
+        env:
+          BMNRETH_EMAIL: ${{ secrets.BMNRETH_EMAIL }}
+          BMNRETH_PASSWORD: ${{ secrets.BMNRETH_PASSWORD }}
+        run: python scripts/fetch_bmnreth.py
+
+      - name: Build dynamic white-theme dashboard HTML (docs/index.html)
+        run: python scripts/build_bmnreth_html.py
+
+      - name: Render 2x Retina full-page PNG (docs/latest.png)
+        run: |
+          python scripts/render_png.py docs/index.html docs/latest.png 1860
+          mkdir -p docs/archive
+          STAMP=$(TZ=Asia/Shanghai date +%Y-%m-%d_%H%M)
+          cp docs/latest.png "docs/archive/BMNR_bmnreth_${STAMP}.png"
+          # Keep only latest 30 archived PNGs to keep repo lightweight
+          ls -1t docs/archive/BMNR_bmnreth_*.png | tail -n +31 | xargs -r rm -f
+
+      - name: Send dashboard PNG & summary to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python scripts/send_telegram.py dashboard data/bmnreth_latest.json docs/latest.png
+
+      - name: Commit updated data & docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bmnreth_latest.json docs/
+          if ! git diff --cached --quiet; then
+            STAMP=$(TZ=Asia/Shanghai date +"%Y-%m-%d %H:%M BJT")
+            git commit -m "chore: update bmnreth dashboard (${STAMP})"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

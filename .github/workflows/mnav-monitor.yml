@@ -1,0 +1,80 @@
+name: BMNR Real-Time mNAV Monitor (bmnrmnavtracker.com)
+
+on:
+  schedule:
+    # 每 15 分钟自动巡检一次（错开整点 2 分钟，减少 GitHub Cron 拥堵并与期权任务错峰）
+    # 注意：Public 仓库永久免费无限分钟；如用 Private 私有仓库，建议改为 "2,32 * * * 1-5" 以保持在 2000 分钟/月免费额度内
+    - cron: "2,17,32,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_notify:
+        description: "立即发送一次 Telegram 播报（用于测试）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "bmnr-pages-and-data"
+  cancel-in-progress: false
+
+jobs:
+  monitor-mnav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Scrape bmnrmnavtracker.com & evaluate Telegram alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          MNAV_LOW_ALERT: ${{ vars.MNAV_LOW_ALERT || '0.78' }}
+          MNAV_HIGH_ALERT: ${{ vars.MNAV_HIGH_ALERT || '1.00' }}
+          MNAV_STEP_ALERT: ${{ vars.MNAV_STEP_ALERT || '0.02' }}
+          HEARTBEAT_HOURS: ${{ vars.HEARTBEAT_HOURS || '4' }}
+          FORCE_NOTIFY: ${{ github.event.inputs.force_notify == 'true' && '1' || '0' }}
+        run: python scripts/monitor_mnav.py
+
+      - name: Commit mNAV history & live monitor page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mnav_state.json data/mnav_history.jsonl docs/mnav.html
+          if ! git diff --cached --quiet; then
+            STAMP=$(TZ=Asia/Shanghai date +"%Y-%m-%d %H:%M BJT")
+            git commit -m "chore: mNAV check (${STAMP})"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
