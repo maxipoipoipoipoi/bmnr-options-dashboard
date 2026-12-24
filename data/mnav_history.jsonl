@@ -6,3 +6,4 @@
 {"ts_bjt": "2026-12-24 09:20 BJT", "epoch": 1798075230, "mnav": 0.828, "stock_price": 13.25, "eth_price": 1529.0, "value_per_share": 16.0, "discount_pct": "-17.2%"}
 {"ts_bjt": "2026-12-24 15:50 BJT", "epoch": 1798098620, "mnav": 0.817, "stock_price": 13.25, "eth_price": 1551.0, "value_per_share": 16.22, "discount_pct": "-18.3%"}
 {"ts_bjt": "2026-12-24 23:38 BJT", "epoch": 1798126693, "mnav": 0.821, "stock_price": 13.63, "eth_price": 1590.0, "value_per_share": 16.6, "discount_pct": "-17.9%"}
+{"ts_bjt": "2026-12-25 04:54 BJT", "epoch": 1798145682, "mnav": 0.849, "stock_price": 13.7, "eth_price": 1542.0, "value_per_share": 16.13, "discount_pct": "-15.1%"}
