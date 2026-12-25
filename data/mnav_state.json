@@ -1,6 +1,6 @@
 {
-  "last_check_bjt": "2026-12-25 15:45 BJT",
-  "last_check_epoch": 1798184730,
+  "last_check_bjt": "2026-12-25 23:16 BJT",
+  "last_check_epoch": 1798211800,
   "mnav": 0.837,
   "eth_held": "6.12M ETH",
   "shares": "616.2M",
@@ -10,7 +10,7 @@
     "value_per_share": 16.37,
     "stock_price": 13.7,
     "eth_price": 1566.0,
-    "btc_price": 49458.0,
+    "btc_price": 49224.0,
     "company_val": "$10.09B",
     "eth_btc_val": "$9.59B",
     "stock_val": "$8.44B",
@@ -24,7 +24,7 @@
     "other_holdings": "$285.00M",
     "shares": "616.2M",
     "fng": "12 (Extreme Fear)",
-    "updated_et": "Dec 25, 2:45 AM ET",
+    "updated_et": "Dec 25, 10:16 AM ET",
     "filing_date": "Dec 21",
     "eth_sensitivity": "1% ETH move ≈ $95.79M treasury."
   }
